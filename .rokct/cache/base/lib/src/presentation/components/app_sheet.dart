@@ -82,8 +82,8 @@ Future<T?> showAppSheet<T>(
   Widget Function(Widget child)? wrap,
   bool dismissible = true,
 }) {
-  // The paper and the look are read inside the builder, not once at open, so
-  // a theme-mode flip restyles a sheet that is already showing.
+  final l = look ?? AppSheetLook.of(context);
+  final theme = Theme.of(context);
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
@@ -91,11 +91,9 @@ Future<T?> showAppSheet<T>(
     showDragHandle: dismissible,
     isDismissible: dismissible,
     enableDrag: dismissible,
-    backgroundColor: Colors.transparent,
+    backgroundColor: l.paper,
     constraints: const BoxConstraints(maxWidth: 520),
     builder: (ctx) {
-      final AppSheetLook l = look ?? AppSheetLook.of(ctx);
-      final ThemeData theme = Theme.of(ctx);
       Widget child = Builder(builder: builder);
       if (scroll) {
         child = Padding(
@@ -105,12 +103,6 @@ Future<T?> showAppSheet<T>(
       }
       child = Theme(
         data: theme.copyWith(extensions: [...theme.extensions.values.where((e) => e is! AppSheetLook), l]),
-        child: child,
-      );
-      child = Material(
-        color: l.paper,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-        clipBehavior: Clip.antiAlias,
         child: child,
       );
       return wrap == null ? child : wrap(child);

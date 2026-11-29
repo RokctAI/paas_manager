@@ -1,3 +1,7 @@
+## 1.40.0
+
+- feat: Manager restaurant hub: Delete account opens the shared sheet like Sticks (what goes, hold to delete, Keep my account). Needs base_sdk 1.117.0.
+
 ## 1.39.1
 
 - Tablets: manager and customer pages keep a readable width or are marked single plane.

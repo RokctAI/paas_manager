@@ -245,14 +245,14 @@
       ]
     },
     "merchants_sdk": {
-      "version": "1.39.1",
+      "version": "1.40.0",
       "files": {
         "assets/audio/notification.wav": "9d62af6f1c8df010941d1daa17162175d87293bd78371c787803b5a11f95cb9d",
         "assets/svgs/menu.svg": "9767d04ac4d157e423f972259a9c2c455a6a629c4098cc9c2fe8f9722451441b",
         "lib/presentation/pages/main/main_page.dart": "06fc4d17a87a87ba490a4dc33b90610bd49226e3b385eb97a91de48d8b5d9888",
         "lib/presentation/pages/main/widgets/bottom_navigator_item.dart": "9086f84d83295ec9eedec3eff18595ef23af14346c339fb1d46b6aa36da23387",
         "lib/presentation/pages/main/widgets/buttons_bouncing_effect.dart": "861cc919c2b45ddfe407ea86abbea7cc9cced4052f2bab06850770111c26fa94",
-        "lib/presentation/pages/restaurant/restaurant_page.dart": "73dc83d6c02550a8e171c11ea931dbfe9abf6c60936b509d4159ca22a672fe87",
+        "lib/presentation/pages/restaurant/restaurant_page.dart": "2ccb9340d7b15b27240aa50884cbf34cf70ab075e3554fc266e53f4ce64ed0ac",
         "lib/presentation/pages/restaurant/widgets/edit_restaurant_modal.dart": "d35817f355923f8e96c1f8667aa997fdf82ac6e954f0c834be02e0403460d3a0",
         "lib/presentation/pages/restaurant/widgets/logout_button.dart": "94955c0cfcf7a763201d7f3542f8d44917a235f028a7e8a444f1f769aaa97e76",
         "lib/presentation/pages/restaurant/widgets/working_time_modal.dart": "5271b99e8550e2e8bc356b4c1035fcff14c3794d752c884d14103c5f5d582881",
@@ -597,9 +597,9 @@
         "lib/presentation/pages/foods/addons/widgets/addon_item.dart": "797501d67cd0c187ec15261be232b67495f324c02900dd41a3116a84f5871f35",
         "lib/presentation/pages/foods/extras/extras_body.dart": "c19bd1bde5adb31081674eb3411068164ea837b77a0c7c8b9119f8df37e4425b",
         "lib/presentation/pages/foods/extras/update/update_extras_group_modal.dart": "03d27d50315156872552bb757457515ea76f31e41e4744b475fb4f012759ca09",
-        "lib/presentation/pages/foods/extras/delete/delete_extras_group_modal.dart": "32adb0487dbcfafd27d496986899be2de184803eaa26830ffa08a7814ee5212a",
-        "lib/presentation/pages/foods/extras/details/extras_group_details_modal.dart": "e984e5ce23598b22fe1cea9d3d94b2ee9e3095cabc9c03d40f8b2a265d6a7006",
-        "lib/presentation/pages/foods/extras/details/widgets/delete_extras_item_modal.dart": "f83a2077af876e422b7d707e4c3c6637c79f9811e3d9b82106c53759beab8a6a",
+        "lib/presentation/pages/foods/extras/delete/delete_extras_group_modal.dart": "e7019df4552356dbfedae7141d3db3a73223462ab04f37eef10b9cc69ca7eb08",
+        "lib/presentation/pages/foods/extras/details/extras_group_details_modal.dart": "635bce5a51946df338d46b862d8bff8d1a556f1efcce8acb763c46a1a9999335",
+        "lib/presentation/pages/foods/extras/details/widgets/delete_extras_item_modal.dart": "cb0759603b7691065f00616c24cfcd066292701ff07cb87133af0c251b5c1eab",
         "lib/presentation/pages/foods/extras/details/widgets/edit_extras_item_modal.dart": "0f1df0a3e16dd51cf4fe541db78496683dcbc8ee712ccec9a4a572493f412640",
         "lib/presentation/pages/foods/extras/details/widgets/create_new_group_item_modal.dart": "846587f26c2300c3f4d4d4f7275540e08dd070ff603b054f1f08ea7a3f7e63f6",
         "lib/presentation/pages/foods/extras/details/widgets/group_detail_extras_item.dart": "da2bd2cd6a4e46c5acc19cdebbff66588ff7c3772e3be6900cf34efbee8f7b1c",
@@ -762,7 +762,7 @@
       ]
     },
     "orders_sdk": {
-      "version": "1.32.4",
+      "version": "1.32.5",
       "files": {
         "lib/presentation/pages/orders/orders_home_page.dart": "a10b65eacf865064b211eab1fdfe079197f723a04d880242df0529df35b5bc6b",
         "lib/presentation/pages/orders/details/order_details_modal.dart": "66f5c681515ecf97ef9963274858ffaff00668230cc34a94b5a9b3d9bfd88bfb",
@@ -2378,7 +2378,7 @@
   "sdk_cache": {
     "base": {
       "version": "1.118.1",
-      "source_hash": "d003c10bdfcf4fc0"
+      "source_hash": "da1a3cdabea75442"
     },
     "comms": {
       "version": "1.23.7",
@@ -2393,16 +2393,16 @@
       "source_hash": "eafa0cfc641477bb"
     },
     "merchants": {
-      "version": "1.39.1",
-      "source_hash": "e931fa02b6e3e2f6"
+      "version": "1.40.0",
+      "source_hash": "3fe6e21c40f33dd6"
     },
     "products": {
       "version": "1.13.5",
       "source_hash": "c7d860fc0731a0f3"
     },
     "orders": {
-      "version": "1.32.4",
-      "source_hash": "20455fb189d053f7"
+      "version": "1.32.5",
+      "source_hash": "c603038b0140f7bb"
     },
     "kitchen": {
       "version": "1.5.7",

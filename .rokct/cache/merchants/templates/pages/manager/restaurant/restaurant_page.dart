@@ -19,11 +19,13 @@ import 'package:remixicon/remixicon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'widgets/logout_modal.dart';
 import 'widgets/sections_item.dart';
 import 'widgets/edit_restaurant_modal.dart';
 import 'package:${package}/presentation/routes/app_router.dart';
 import 'package:base_sdk/src/presentation/components/custom_toggle3.dart';
+import 'package:base_sdk/src/presentation/components/delete_account_sheet.dart';
+// Same host profile slice LogoutModal reads for the delete call.
+import 'package:${package}/application/profile/profile_provider.dart';
 import 'package:base_sdk/src/presentation/components/title_icon.dart';
 import 'package:base_sdk/src/presentation/pages/profile/edit_profile_sheet.dart';
 import 'package:base_sdk/src/presentation/pages/profile/generic_profile_page.dart';
@@ -41,7 +43,6 @@ import 'package:merchants_sdk/src/manager/application/restaurant/restaurant_prov
 import 'package:merchants_sdk/src/manager/presentation/restaurant/restaurant_hub_plane_flow.dart';
 import 'package:merchants_sdk/src/manager/presentation/restaurant/shop_title_row.dart';
 import 'package:merchants_sdk/src/manager/utils/restaurant_helpers.dart';
-import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 // Composer seams (sdk_installer_base.py update_layout_integrations): an
 // SDK that this page never imports (ADR-005 - SDKs import only base)
 // claims an import slot through its manifest 'integrations' entry; the
@@ -596,12 +597,20 @@ class MerchantSectionsList extends StatelessWidget {
           SectionsItem(
             title: AppHelpers.getTranslation(TrKeys.deleteAccount),
             icon: Remix.logout_box_r_line,
-            onTap: () {
-              showAppSheet<void>(
-                context,
-                (_) => const LogoutModal(isDeleteAccount: true),
-              );
-            },
+            // The shared Delete account sheet (base_sdk): what goes with
+            // the account, hold to delete, Keep my account.
+            onTap: () => showDeleteAccountSheet(
+              context,
+              items: const [
+                deleteAccountSignInItem,
+                DeleteAccountItem(Remix.store_2_line,
+                    TrKeys.deleteGoneManagerWork,
+                    TrKeys.deleteGoneManagerWorkSub),
+              ],
+              onDelete: () => ProviderScope.containerOf(context, listen: false)
+                  .read(profileProvider.notifier)
+                  .deleteAccount(context),
+            ),
           ),
       ],
     );

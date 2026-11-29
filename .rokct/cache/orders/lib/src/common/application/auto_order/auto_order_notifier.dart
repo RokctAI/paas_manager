@@ -23,8 +23,6 @@ import 'package:base_sdk/src/di/injection.dart';
 import 'package:base_sdk/src/models/data/repeat_data.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
-import 'package:base_sdk/src/presentation/components/app_sheet.dart';
-import 'package:remixicon/remixicon.dart';
 
 class AutoOrderNotifier extends StateNotifier<AutoOrderState> {
   AutoOrderNotifier()
@@ -215,19 +213,31 @@ class AutoOrderNotifier extends StateNotifier<AutoOrderState> {
     );
   }
 
-  Future<void> _showTopUpDialog(BuildContext context) async {
-    final bool topUp = await askAppConfirm(
-      context,
-      icon: Remix.bank_card_line,
-      tag: AppHelpers.getTranslation(OrdersTrKeys.ordersTopUpCreate),
-      title: AppHelpers.getTranslation(OrdersTrKeys.ordersInsufficientWalletBalance),
-      sub: AppHelpers.getTranslation(OrdersTrKeys.ordersAutoOrderTopUpBody),
-      yes: AppHelpers.getTranslation(OrdersTrKeys.ordersTopUpCreate),
-      no: AppHelpers.getTranslation(TrKeys.cancel),
+  void _showTopUpDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(AppHelpers.getTranslation(OrdersTrKeys.ordersInsufficientWalletBalance)),
+          content: const Text(
+            "Your wallet balance is too low for this auto-order schedule. Would you like to top up from your saved card?",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(AppHelpers.getTranslation(TrKeys.cancel)),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                _processTopUp(context);
+              },
+              child: Text(AppHelpers.getTranslation(OrdersTrKeys.ordersTopUpCreate)),
+            ),
+          ],
+        );
+      },
     );
-    if (topUp) {
-      _processTopUp(context);
-    }
   }
 
   Future<void> _processTopUp(BuildContext context) async {

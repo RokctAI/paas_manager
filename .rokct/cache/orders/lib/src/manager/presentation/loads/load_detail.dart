@@ -34,9 +34,6 @@ import 'package:orders_sdk/src/manager/infrastructure/models/data/load_data.dart
 
 import 'load_keys.dart';
 import 'loads_list.dart';
-import 'package:base_sdk/src/presentation/components/app_sheet.dart';
-import 'package:remixicon/remixicon.dart';
-import 'package:base_sdk/src/services/tr_keys.dart';
 
 /// The detail surface for one load. The same widget serves the plane pane
 /// and the phone sheet.
@@ -380,49 +377,69 @@ class _CloseAction extends StatelessWidget {
 /// so plainly when there is nothing to charge.
 Future<bool?> showLoadCloseConfirmDialog(BuildContext context, LoadData load) {
   final num amount = load.varianceAmount;
-  return showAppSheet<bool>(
-    context,
-    (ctx) {
-      final AppSheetLook l = AppSheetLook.of(ctx);
-      return Column(
+  return showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: AppStyle.cardFor(Theme.of(context).brightness),
+      title: Text(
+        AppHelpers.getTranslation(LoadKeys.closeLoad),
+        style: AppStyle.interSemi(size: 17, color: AppStyle.inkFor(Theme.of(context).brightness)),
+      ),
+      content: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppSheetHead(
-            icon: Remix.checkbox_circle_line,
-            title: AppHelpers.getTranslation(LoadKeys.closeLoad),
-            sub: AppHelpers.getTranslation(LoadKeys.closingChargesTheDriver),
+          Text(
+            AppHelpers.getTranslation(LoadKeys.closingChargesTheDriver),
+            style: AppStyle.interNormal(
+              size: 13,
+              color: AppStyle.secondaryInkFor(Theme.of(context).brightness),
+            ),
           ),
+          const SizedBox(height: 14),
           Text(
             amount > 0
                 ? AppHelpers.numberFormat(number: amount)
                 : AppHelpers.getTranslation(
                     LoadKeys.nothingIsMissingSoNothingIsCharged,
                   ),
-            style: l.head(amount > 0 ? 22 : 13, amount > 0 ? l.alert : l.ink),
+            style: AppStyle.interSemi(
+              size: amount > 0 ? 22 : 13,
+              color: amount > 0 ? AppStyle.red : AppStyle.inkFor(Theme.of(context).brightness),
+            ),
           ),
           if (amount > 0) ...[
             const SizedBox(height: 6),
             Text(
               '${formatLoadQuantity(load.varianceQty)} · '
               '${AppHelpers.getTranslation(LoadKeys.willBeChargedToTheDriversWallet)}',
-              style: l.body(12, l.ink2),
+              style: AppStyle.interNormal(
+                size: 12,
+                color: AppStyle.secondaryInkFor(Theme.of(context).brightness),
+              ),
             ),
           ],
-          const SizedBox(height: 16),
-          AppSheetButton(
-            AppHelpers.getTranslation(LoadKeys.closeLoadAndCharge),
-            kind: AppSheetButtonKind.filled,
-            onTap: () => Navigator.of(ctx).pop(true),
-          ),
-          const SizedBox(height: 10),
-          AppSheetButton(
-            AppHelpers.getTranslation(TrKeys.cancel),
-            kind: AppSheetButtonKind.outline,
-            onTap: () => Navigator.of(ctx).pop(false),
-          ),
         ],
-      );
-    },
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(
+            AppHelpers.getTranslation('cancel'),
+            style: AppStyle.interNormal(
+              size: 14,
+              color: AppStyle.secondaryInkFor(Theme.of(context).brightness),
+            ),
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(
+            AppHelpers.getTranslation(LoadKeys.closeLoadAndCharge),
+            style: AppStyle.interSemi(size: 14, color: AppStyle.primary),
+          ),
+        ),
+      ],
+    ),
   );
 }

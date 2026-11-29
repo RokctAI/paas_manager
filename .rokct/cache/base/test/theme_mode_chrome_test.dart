@@ -30,7 +30,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:remixicon/remixicon.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:base_sdk/src/presentation/components/app_bars/app_bar_bottom_sheet.dart';
 import 'package:base_sdk/src/presentation/components/app_bars/custom_app_bar.dart';
 import 'package:base_sdk/src/presentation/components/badges/alert_dialog.dart';
@@ -147,8 +146,8 @@ void main() {
     await expectRestylesOnFlip(
       tester,
       child: const _ComingSoonRegion(),
-      read: (t) => AppSheetLook.of(tester.element(find.byType(AppSheetHead))).paper,
-      expected: AppStyle.surfaceFor,
+      read: (t) => tester.widget<AlertDialog>(find.byType(AlertDialog)).backgroundColor,
+      expected: AppStyle.cardFor,
       reason: "the dialog kept the previous mode's surface",
     );
     await expectRestylesOnFlip(

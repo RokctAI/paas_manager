@@ -39,7 +39,6 @@ import 'package:orders_sdk/src/manager/infrastructure/models/data/shop_driver.da
 
 import 'driver_keys.dart';
 import 'package:remixicon/remixicon.dart';
-import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// The roster body: the shop's own drivers, one removable row each, and the
 /// one action that opens the add flow.
@@ -421,15 +420,45 @@ Future<bool> showRemoveShopDriverDialog(
   BuildContext context,
   ShopDriver driver,
 ) async {
-  return askAppConfirm(
-    context,
-    icon: Remix.user_unfollow_line,
-    tag: AppHelpers.getTranslation(DriverKeys.removeDriver),
-    title: AppHelpers.getTranslation(DriverKeys.removeDriverFromRoster),
-    sub: '${driver.name} — '
+  final bool? answer = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: AppStyle.cardFor(Theme.of(context).brightness),
+      title: Text(
+        AppHelpers.getTranslation(DriverKeys.removeDriverFromRoster),
+        style: AppStyle.interSemi(
+          size: 16,
+          color: AppStyle.inkFor(Theme.of(context).brightness),
+        ),
+      ),
+      content: Text(
+        '${driver.name} — '
         '${AppHelpers.getTranslation(DriverKeys.theyCanNoLongerBeLoaded)}',
-    yes: AppHelpers.getTranslation(DriverKeys.removeDriver),
-    no: AppHelpers.getTranslation(DriverKeys.cancel),
-    danger: true,
+        style: AppStyle.interNormal(
+          size: 13,
+          color: AppStyle.secondaryInkFor(Theme.of(context).brightness),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(
+            AppHelpers.getTranslation(DriverKeys.cancel),
+            style: AppStyle.interNormal(
+              size: 13,
+              color: AppStyle.secondaryInkFor(Theme.of(context).brightness),
+            ),
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(
+            AppHelpers.getTranslation(DriverKeys.removeDriver),
+            style: AppStyle.interSemi(size: 13, color: AppStyle.red),
+          ),
+        ),
+      ],
+    ),
   );
+  return answer ?? false;
 }

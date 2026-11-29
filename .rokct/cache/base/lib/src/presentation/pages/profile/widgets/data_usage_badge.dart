@@ -15,7 +15,6 @@
 import 'package:flutter/material.dart';
 import 'package:remixicon/remixicon.dart';
 
-import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/data_usage_meter.dart';
@@ -91,14 +90,12 @@ class DataUsageBadge extends StatelessWidget {
         ],
       ),
     );
-    showAppSheet<void>(
-      context,
-      (ctx) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppSheetHead(icon: Remix.arrow_up_down_line, title: tr(TrKeys.dataUsed)),
-          Column(
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr(TrKeys.dataUsed)),
+        content: SingleChildScrollView(
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -111,10 +108,11 @@ class DataUsageBadge extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          AppSheetButton(
-            tr(TrKeys.close),
-            onTap: () => Navigator.of(ctx).pop(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(tr(TrKeys.close)),
           ),
         ],
       ),

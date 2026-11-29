@@ -1,6 +1,14 @@
 ## 1.118.1
 
-- feat: shared AppSheet (app_sheet.dart): showAppSheet, askAppMenu, askAppConfirm, AppSheetHead, AppSheetOption, AppSheetButton, in the Delete account look (Ray, 2026-11-29: no plain Material list sheets or AlertDialogs anywhere). AppHelpers.showAlertDialog shows its child in the sheet; ComingSoonDialog is the sheet body.
+- AppSheetHead's tag pill is optional; showAppSheet(dismissible: false) for a sheet that must be answered.
+
+## 1.118.0
+
+- feat: shared AppSheet (heading, choice rows, yes/no question) for every app's sheets and menus, in the Delete account look (Ray, 29 Nov 2026). Sticks uses it with its own colours.
+
+## 1.117.0
+
+- feat: shared Delete account sheet (what goes with the account, hold to delete, Keep my account), used by Supacharge, Driver and Manager.
 
 ## 1.116.1
 
