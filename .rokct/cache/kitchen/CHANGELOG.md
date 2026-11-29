@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- feat: cancel-order confirm uses the shared app sheet (no AlertDialog). Needs base_sdk 1.118.2.
+
 ## 1.5.7
 
 - feat(i18n): Afrikaans copy for 2 translation keys this SDK uses and English copy for 2, so both languages are complete. No behaviour change in English except proper wording where a key was humanized.

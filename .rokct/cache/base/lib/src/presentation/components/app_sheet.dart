@@ -82,18 +82,20 @@ Future<T?> showAppSheet<T>(
   Widget Function(Widget child)? wrap,
   bool dismissible = true,
 }) {
-  final l = look ?? AppSheetLook.of(context);
-  final theme = Theme.of(context);
+  // The paper and the look are read inside the builder, not once at open, so
+  // a theme-mode flip restyles a sheet that is already showing.
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    showDragHandle: dismissible,
+    showDragHandle: false,
     isDismissible: dismissible,
     enableDrag: dismissible,
-    backgroundColor: l.paper,
+    backgroundColor: Colors.transparent,
     constraints: const BoxConstraints(maxWidth: 520),
     builder: (ctx) {
+      final AppSheetLook l = look ?? AppSheetLook.of(ctx);
+      final ThemeData theme = Theme.of(ctx);
       Widget child = Builder(builder: builder);
       if (scroll) {
         child = Padding(
@@ -105,9 +107,40 @@ Future<T?> showAppSheet<T>(
         data: theme.copyWith(extensions: [...theme.extensions.values.where((e) => e is! AppSheetLook), l]),
         child: child,
       );
+      // The handle is part of the paper: drawn by the route it would sit on the
+      // transparent route background above the sheet.
+      if (dismissible) {
+        child = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [_SheetHandle(color: l.soft.withValues(alpha: .4)), Flexible(child: child)]);
+      }
+      child = Material(
+        color: l.paper,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        clipBehavior: Clip.antiAlias,
+        child: child,
+      );
       return wrap == null ? child : wrap(child);
     },
   );
+}
+
+/// The drag handle at the top of a dismissible sheet, inside its paper.
+class _SheetHandle extends StatelessWidget {
+  final Color color;
+  const _SheetHandle({required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, bottom: 6),
+      child: Center(
+        child: Container(
+          width: 32,
+          height: 4,
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
+        ),
+      ),
+    );
+  }
 }
 
 /// A small outlined pill with an icon: what kind of sheet this is.
@@ -173,7 +206,10 @@ class AppSheetOption extends StatelessWidget {
   final String? sub;
   final VoidCallback? onTap;
   final bool danger;
-  const AppSheetOption({super.key, required this.icon, required this.title, this.sub, this.onTap, this.danger = false});
+
+  /// Drawn in the round slot in place of [icon], e.g. a map app's logo.
+  final Widget? leading;
+  const AppSheetOption({super.key, required this.icon, required this.title, this.sub, this.onTap, this.danger = false, this.leading});
 
   @override
   Widget build(BuildContext context) {
@@ -195,7 +231,7 @@ class AppSheetOption extends StatelessWidget {
                 height: 34,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: l.paper, shape: BoxShape.circle, border: Border.all(color: l.rule)),
-                child: Icon(icon, size: 17, color: c),
+                child: leading != null ? ClipOval(child: SizedBox.expand(child: leading)) : Icon(icon, size: 17, color: c),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -267,7 +303,10 @@ class AppSheetChoice<T> {
   final String? sub;
   final bool danger;
   final Key? key;
-  const AppSheetChoice(this.value, this.icon, this.title, {this.sub, this.danger = false, this.key});
+
+  /// Drawn in the round slot in place of [icon]; see [AppSheetOption.leading].
+  final Widget? leading;
+  const AppSheetChoice(this.value, this.icon, this.title, {this.sub, this.danger = false, this.key, this.leading});
 }
 
 /// A list of choices in a sheet; resolves to the picked value or null.
@@ -287,7 +326,7 @@ Future<T?> askAppMenu<T>(
         if (head != null) head,
         if (top != null) top,
         for (final c in choices)
-          AppSheetOption(key: c.key, icon: c.icon, title: c.title, sub: c.sub, danger: c.danger, onTap: () => Navigator.pop(ctx, c.value)),
+          AppSheetOption(key: c.key, icon: c.icon, title: c.title, sub: c.sub, danger: c.danger, leading: c.leading, onTap: () => Navigator.pop(ctx, c.value)),
       ]),
     );
 

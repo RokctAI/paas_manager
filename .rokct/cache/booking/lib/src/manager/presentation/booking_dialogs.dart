@@ -15,10 +15,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
-import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:remixicon/remixicon.dart';
 
 /// Small dialogs the manager booking screens share.

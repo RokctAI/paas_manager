@@ -151,12 +151,13 @@ class _ExtrasGroupDetailsModalState
                                       ),
                                       themedSurface: true,
                                     ),
-                                onDeleteTap: () => showAppSheet<void>(
-                                  context,
-                                  (_) => DeleteExtrasItemModal(
-                                    extras: state.extras[index],
-                                  ),
-                                ),
+                                onDeleteTap: () =>
+                                    showAppSheet<void>(
+                                      context,
+                                      (_) => DeleteExtrasItemModal(
+                                        extras: state.extras[index],
+                                      ),
+                                    ),
                               ),
                         );
                 },

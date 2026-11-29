@@ -1,3 +1,7 @@
+## 1.12.0
+
+- feat: task camera/gallery picker uses the shared app menu (TrKeys takePhoto, chooseFromLibrary); new-item and snooze sheets use the shared app sheet with their rows unchanged. Needs base_sdk 1.118.2.
+
 ## 1.11.1
 
 - feat(i18n): Afrikaans copy for 11 translation keys this SDK uses and English copy for 11, so both languages are complete. No behaviour change in English except proper wording where a key was humanized.

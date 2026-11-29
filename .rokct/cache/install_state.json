@@ -1,7 +1,7 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.118.1",
+      "version": "1.119.0",
       "files": {
         "flutter_native_splash.yaml": "d469a133b5e1631d6ba811b048d290449224075edad2153189cfb2edc3f4d100",
         "android/app/src/main/res/font/montserrat_extrabolditalic.ttf": "d38bac61eda8d8c002b1a852f5368901a085fbe1d844b5e0a149b674e22e2cdd",
@@ -245,7 +245,7 @@
       ]
     },
     "merchants_sdk": {
-      "version": "1.40.0",
+      "version": "1.41.0",
       "files": {
         "assets/audio/notification.wav": "9d62af6f1c8df010941d1daa17162175d87293bd78371c787803b5a11f95cb9d",
         "assets/svgs/menu.svg": "9767d04ac4d157e423f972259a9c2c455a6a629c4098cc9c2fe8f9722451441b",
@@ -254,19 +254,19 @@
         "lib/presentation/pages/main/widgets/buttons_bouncing_effect.dart": "861cc919c2b45ddfe407ea86abbea7cc9cced4052f2bab06850770111c26fa94",
         "lib/presentation/pages/restaurant/restaurant_page.dart": "2ccb9340d7b15b27240aa50884cbf34cf70ab075e3554fc266e53f4ce64ed0ac",
         "lib/presentation/pages/restaurant/widgets/edit_restaurant_modal.dart": "d35817f355923f8e96c1f8667aa997fdf82ac6e954f0c834be02e0403460d3a0",
-        "lib/presentation/pages/restaurant/widgets/logout_button.dart": "94955c0cfcf7a763201d7f3542f8d44917a235f028a7e8a444f1f769aaa97e76",
+        "lib/presentation/pages/restaurant/widgets/logout_button.dart": "6be79b6db5d0e61c30e19bedf6cdc01771f5788d6ac5b4f583c6c648f7701218",
         "lib/presentation/pages/restaurant/widgets/working_time_modal.dart": "5271b99e8550e2e8bc356b4c1035fcff14c3794d752c884d14103c5f5d582881",
         "lib/presentation/pages/restaurant/widgets/sections_item.dart": "4d0aa83c7a3f4de8629af1f0b991f9e1a14bf3f48a007e14be7436fda6a88d29",
-        "lib/presentation/pages/restaurant/widgets/logout_modal.dart": "dce2ffdc0f38366543dbc32704bdcc20edb24ffceb8256a2c1b1f4583159a2e2",
+        "lib/presentation/pages/restaurant/widgets/logout_modal.dart": "98c1973db934f526b921874888972f18eea9bbac7e555a9a8330d69afb71335b",
         "lib/presentation/pages/restaurant/widgets/shop_page_banner.dart": "8609969ff2f7c9100e880d9c22e181e003a8098e59b2f03f78badf901df46abe",
         "lib/presentation/components/restaurant/small_weekday_item.dart": "3e43135189e9cec0ee25a7b5f38600a0049e1ae04f1c192f0bab32ab22514ebf",
         "lib/presentation/routes/merchants_adapters.dart": "213d5b9b38f3fe77afed0a7b92f3e90e6fddc1cbd3adc8e529f190b2f9a5fc13",
         "lib/presentation/component/helper/horizontal_image_picker.dart": "3d3899881badec29e56a192b721aa6761568cf988cbefe42f4035d76175e9f21",
         "lib/presentation/pages/sync_issues/sync_issues_page.dart": "f32930cdf4038a4e70e95b3c820365c18ee27624e571efa3b75a348b3299a261",
-        "lib/presentation/pages/billing/billing_page.dart": "a01cc2d621f3a89b76f2db7f245e1209ff48aaff3a57fbff59d801939efd7603",
-        "lib/presentation/pages/billing/checkout_page.dart": "d071f9463612f37032ab0eb9089922f73521b9ad87a41661eb6d1a1e9b64806a",
+        "lib/presentation/pages/billing/billing_page.dart": "1cce39c88f3bffc04ce0c51e831bb0c26b50877bad56fc71af7dbe93e6599559",
+        "lib/presentation/pages/billing/checkout_page.dart": "93e541b2550fe7ff6b7541c65eba9b2e3948a3559e9477e91fc5b25de5d53892",
         "lib/presentation/adapters/pos_orders_adapter.dart": "adaaaa7d29143a078bc0f7d49468aa254316b6fabf3ba32f486f8643187b7f82",
-        "lib/presentation/pages/quick_flow/quick_flow_page.dart": "ea99239cd7e073d3aefebdc32d040a679da387a8627e0d857a08ebebb2fed9a2",
+        "lib/presentation/pages/quick_flow/quick_flow_page.dart": "203c1f2f7991954af4a41f11343af0a3b408cbecb7f9f05a7c9587249624aeb7",
         "assets/demo/merchants/api.shop.search_shops.json": "8e81243b0073e7187a7475ef75d85f25bd4fe51a313d2cbc2a3c03c72a30ed7d",
         "assets/demo/merchants/api.story.get_story.json": "73a94491ab7f0c92d0be0ba71ed317aed607db2fb91a068ddc7714a08d217954",
         "assets/demo/merchants/api.seller_shop.update_quick_flow_settings.json": "20fa3697d095c6c611fc0ee672dbf155fae3b7f34fdd69d76e5b6d91eacd1bb8",
@@ -585,7 +585,7 @@
       }
     },
     "products_sdk": {
-      "version": "1.13.5",
+      "version": "1.14.0",
       "files": {
         "lib/presentation/pages/foods/foods_page.dart": "1c92735c8ae8a071b002bf7f8b2051fde063895f5968a744d7954d83cacc2b28",
         "lib/presentation/pages/foods/foods/foods_body.dart": "29f440e213a4b760a3c0af59df8f235161e4925f21b4d01cec798befa566e8ab",
@@ -598,7 +598,7 @@
         "lib/presentation/pages/foods/extras/extras_body.dart": "c19bd1bde5adb31081674eb3411068164ea837b77a0c7c8b9119f8df37e4425b",
         "lib/presentation/pages/foods/extras/update/update_extras_group_modal.dart": "03d27d50315156872552bb757457515ea76f31e41e4744b475fb4f012759ca09",
         "lib/presentation/pages/foods/extras/delete/delete_extras_group_modal.dart": "e7019df4552356dbfedae7141d3db3a73223462ab04f37eef10b9cc69ca7eb08",
-        "lib/presentation/pages/foods/extras/details/extras_group_details_modal.dart": "635bce5a51946df338d46b862d8bff8d1a556f1efcce8acb763c46a1a9999335",
+        "lib/presentation/pages/foods/extras/details/extras_group_details_modal.dart": "c99691b836ef6b5876668e397907f3ccad26a79f1da454400babedef5cf65033",
         "lib/presentation/pages/foods/extras/details/widgets/delete_extras_item_modal.dart": "cb0759603b7691065f00616c24cfcd066292701ff07cb87133af0c251b5c1eab",
         "lib/presentation/pages/foods/extras/details/widgets/edit_extras_item_modal.dart": "0f1df0a3e16dd51cf4fe541db78496683dcbc8ee712ccec9a4a572493f412640",
         "lib/presentation/pages/foods/extras/details/widgets/create_new_group_item_modal.dart": "846587f26c2300c3f4d4d4f7275540e08dd070ff603b054f1f08ea7a3f7e63f6",
@@ -762,7 +762,7 @@
       ]
     },
     "orders_sdk": {
-      "version": "1.32.5",
+      "version": "1.33.0",
       "files": {
         "lib/presentation/pages/orders/orders_home_page.dart": "a10b65eacf865064b211eab1fdfe079197f723a04d880242df0529df35b5bc6b",
         "lib/presentation/pages/orders/details/order_details_modal.dart": "66f5c681515ecf97ef9963274858ffaff00668230cc34a94b5a9b3d9bfd88bfb",
@@ -913,6 +913,7 @@
         "manager": "manager",
         "paymentCancelled": "payment_cancelled",
         "ordersInsufficientWalletBalance": "orders_insufficient_wallet_balance",
+        "ordersAutoOrderTopUpBody": "orders_auto_order_top_up_body",
         "ordersTopUpCreate": "orders_top_up_create",
         "ordersTrackOrder": "orders_track_order",
         "ordersCallDriver": "orders_call_driver",
@@ -1136,7 +1137,7 @@
       }
     },
     "kitchen_sdk": {
-      "version": "1.5.7",
+      "version": "1.6.0",
       "files": {
         "lib/presentation/pages/kitchen/kitchen_page.dart": "511489f9c979438b68b008ea5ba9b43b924614a369a7c6c354aa580274abe9b7"
       },
@@ -1480,7 +1481,7 @@
       "boot_hooks": []
     },
     "productivity_sdk": {
-      "version": "1.11.1",
+      "version": "1.12.0",
       "files": {
         "lib/presentation/pages/tasks/tasks_page.dart": "7aa8633e04fc677788fbf1674c2d3e109706b97561a138ddfe92c6d056b1777c",
         "lib/presentation/pages/tasks/task_run_page.dart": "13290b7e876dbfbc401cce8b151f8c4cc58f952f2831d52877b3c4260800db29",
@@ -1783,7 +1784,7 @@
       "boot_hooks": []
     },
     "weather_sdk": {
-      "version": "1.9.2",
+      "version": "1.10.1",
       "files": {
         "lib/presentation/components/weather/weather_widget.dart": "6aae054f49933e8074156f5cf5ce581e64d8be3e903b56e4d53e70722e6ecf61"
       },
@@ -2051,7 +2052,7 @@
       ]
     },
     "auth_sdk": {
-      "version": "1.25.0",
+      "version": "1.26.1",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "2ac2b6adab56b09a0eff1aa19478717f2c632e0415c46ac0c06f04549e77602c",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -2263,7 +2264,7 @@
       "boot_hooks": []
     },
     "booking_sdk": {
-      "version": "1.2.7",
+      "version": "1.3.0",
       "files": {
         "lib/presentation/pages/reservations/shop_reservations_page.dart": "16a227c8e7dc44e829fc29faf45d16ff5e5880324d6b4a3a7c7bcd047a14c6cb",
         "lib/presentation/pages/reservations/reservation_tables_page.dart": "f451db7b866a1e2b94cf40c5fd95ee0d1bca0c606129e36ac919673b072a2ee4",
@@ -2377,36 +2378,36 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.118.1",
-      "source_hash": "da1a3cdabea75442"
+      "version": "1.119.0",
+      "source_hash": "85ae27bac42082ca"
     },
     "comms": {
       "version": "1.23.7",
       "source_hash": "67fd322dd7efbd71"
     },
     "auth": {
-      "version": "1.25.0",
-      "source_hash": "24dfffedcb11eb47"
+      "version": "1.26.1",
+      "source_hash": "3ad04e3be632deca"
     },
     "users": {
       "version": "1.5.4",
       "source_hash": "eafa0cfc641477bb"
     },
     "merchants": {
-      "version": "1.40.0",
-      "source_hash": "3fe6e21c40f33dd6"
+      "version": "1.41.0",
+      "source_hash": "4a6995bb212b268b"
     },
     "products": {
-      "version": "1.13.5",
-      "source_hash": "c7d860fc0731a0f3"
+      "version": "1.14.0",
+      "source_hash": "a3c4e55b387f0585"
     },
     "orders": {
-      "version": "1.32.5",
-      "source_hash": "c603038b0140f7bb"
+      "version": "1.33.0",
+      "source_hash": "1d391e01e4f8ea17"
     },
     "kitchen": {
-      "version": "1.5.7",
-      "source_hash": "e64f8eef656c921b"
+      "version": "1.6.0",
+      "source_hash": "7229bbb98b5ef6a8"
     },
     "promotions": {
       "version": "1.4.2",
@@ -2429,8 +2430,8 @@
       "source_hash": "1de5c2d23853daab"
     },
     "productivity": {
-      "version": "1.11.1",
-      "source_hash": "a82f38c889e1605e"
+      "version": "1.12.0",
+      "source_hash": "62c61d892a88f6e9"
     },
     "calc": {
       "version": "1.4.3",
@@ -2449,8 +2450,8 @@
       "source_hash": "34418fcf1bfd7ba6"
     },
     "weather": {
-      "version": "1.9.2",
-      "source_hash": "c45f81627c667c32"
+      "version": "1.10.1",
+      "source_hash": "44f7e72f093544e9"
     },
     "zones": {
       "version": "1.7.4",
@@ -2469,8 +2470,8 @@
       "source_hash": "c00e718e39b9e718"
     },
     "booking": {
-      "version": "1.2.7",
-      "source_hash": "f225a785cd480b72"
+      "version": "1.3.0",
+      "source_hash": "7471af440e0005ab"
     }
   }
 }

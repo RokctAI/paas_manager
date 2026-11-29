@@ -204,6 +204,7 @@ class TrKeys {
   static const String manager = 'manager';
   static const String paymentCancelled = 'payment_cancelled';
   static const String ordersInsufficientWalletBalance = 'orders_insufficient_wallet_balance';
+  static const String ordersAutoOrderTopUpBody = 'orders_auto_order_top_up_body';
   static const String ordersTopUpCreate = 'orders_top_up_create';
   static const String ordersTrackOrder = 'orders_track_order';
   static const String ordersCallDriver = 'orders_call_driver';
