@@ -1,7 +1,7 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.119.0",
+      "version": "1.120.1",
       "files": {
         "flutter_native_splash.yaml": "d469a133b5e1631d6ba811b048d290449224075edad2153189cfb2edc3f4d100",
         "android/app/src/main/res/font/montserrat_extrabolditalic.ttf": "d38bac61eda8d8c002b1a852f5368901a085fbe1d844b5e0a149b674e22e2cdd",
@@ -2052,7 +2052,7 @@
       ]
     },
     "auth_sdk": {
-      "version": "1.26.1",
+      "version": "1.26.3",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "2ac2b6adab56b09a0eff1aa19478717f2c632e0415c46ac0c06f04549e77602c",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -2378,16 +2378,16 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.119.0",
-      "source_hash": "85ae27bac42082ca"
+      "version": "1.120.1",
+      "source_hash": "40ca98ecd5bdea96"
     },
     "comms": {
       "version": "1.23.7",
       "source_hash": "67fd322dd7efbd71"
     },
     "auth": {
-      "version": "1.26.1",
-      "source_hash": "3ad04e3be632deca"
+      "version": "1.26.3",
+      "source_hash": "70b829dbd4ff3103"
     },
     "users": {
       "version": "1.5.4",
