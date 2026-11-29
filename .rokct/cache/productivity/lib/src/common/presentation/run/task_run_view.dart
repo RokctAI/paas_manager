@@ -305,44 +305,12 @@ class _TaskRunViewState extends State<TaskRunView> with WidgetsBindingObserver {
   /// The default picker: camera or gallery, the user's choice, through
   /// base_sdk's ImgService. Returns the picked file's path.
   Future<String?> _pickWithImgService(BuildContext context) async {
-    final bool? camera = await showModalBottomSheet<bool>(
-      context: context,
-      backgroundColor: AppStyle.cardFor(Theme.of(context).brightness),
-      builder: (BuildContext context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            ListTile(
-              leading: Icon(
-                Remix.camera_line,
-                color: AppStyle.inkFor(Theme.of(context).brightness),
-              ),
-              title: Text(
-                'Take a photo',
-                style: AppStyle.interNormal(
-                  size: 14,
-                  color: AppStyle.inkFor(Theme.of(context).brightness),
-                ),
-              ),
-              onTap: () => Navigator.of(context).pop(true),
-            ),
-            ListTile(
-              leading: Icon(
-                Remix.gallery_line,
-                color: AppStyle.inkFor(Theme.of(context).brightness),
-              ),
-              title: Text(
-                'Choose from the gallery',
-                style: AppStyle.interNormal(
-                  size: 14,
-                  color: AppStyle.inkFor(Theme.of(context).brightness),
-                ),
-              ),
-              onTap: () => Navigator.of(context).pop(false),
-            ),
-          ],
-        ),
-      ),
+    final bool? camera = await askAppMenu<bool>(
+      context,
+      [
+        AppSheetChoice<bool>(true, Remix.camera_line, AppHelpers.getTranslation(TrKeys.takePhoto)),
+        AppSheetChoice<bool>(false, Remix.gallery_line, AppHelpers.getTranslation(TrKeys.chooseFromLibrary)),
+      ],
     );
     if (camera == null) return null;
     final Object? picked = camera

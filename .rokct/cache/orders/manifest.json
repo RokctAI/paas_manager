@@ -68,6 +68,7 @@
     "manager": "manager",
     "paymentCancelled": "payment_cancelled",
     "ordersInsufficientWalletBalance": "orders_insufficient_wallet_balance",
+    "ordersAutoOrderTopUpBody": "orders_auto_order_top_up_body",
     "ordersTopUpCreate": "orders_top_up_create",
     "ordersTrackOrder": "orders_track_order",
     "ordersCallDriver": "orders_call_driver",

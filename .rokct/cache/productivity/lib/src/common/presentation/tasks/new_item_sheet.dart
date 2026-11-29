@@ -18,6 +18,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:productivity_sdk/src/common/presentation/notes/notes_list_controls.dart';
 import 'package:remixicon/remixicon.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// The /tasks add button's long press — Ray, on the launcher's Tasks page:
 /// "plus opens new but i think hlding it should give me option like tasks
@@ -37,13 +38,10 @@ import 'package:remixicon/remixicon.dart';
 ///
 /// Resolves to the chosen list, or null when dismissed.
 Future<WorkspaceList?> showNewItemSheet(BuildContext context) {
-  return showModalBottomSheet<WorkspaceList>(
-    context: context,
-    backgroundColor: AppStyle.cardFor(Theme.of(context).brightness),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-    ),
-    builder: (BuildContext context) => const _NewItemSheet(),
+  return showAppSheet<WorkspaceList>(
+    context,
+    (BuildContext context) => const _NewItemSheet(),
+    scroll: false,
   );
 }
 

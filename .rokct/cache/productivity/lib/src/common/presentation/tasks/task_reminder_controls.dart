@@ -42,6 +42,7 @@ import 'package:intl/intl.dart';
 import 'package:productivity_sdk/src/common/application/sync/task_sync_state.dart';
 import 'package:productivity_sdk/src/common/presentation/tasks/task_view_model.dart';
 import 'package:remixicon/remixicon.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// The shipped deadline format, so REMIND and DUE read alike.
 final DateFormat _kClockFormat = DateFormat('EEE dd MMM, hh:mm a');
@@ -236,14 +237,10 @@ Future<DateTime?> showSnoozeSheet(
   required TaskViewModel task,
   DateTime? now,
 }) {
-  return showModalBottomSheet<DateTime>(
-    context: context,
-    backgroundColor: AppStyle.cardFor(Theme.of(context).brightness),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-    ),
-    builder: (BuildContext context) =>
-        _SnoozeSheet(task: task, now: now ?? DateTime.now()),
+  return showAppSheet<DateTime>(
+    context,
+    (BuildContext context) => _SnoozeSheet(task: task, now: now ?? DateTime.now()),
+    scroll: false,
   );
 }
 
