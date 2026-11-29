@@ -1,7 +1,7 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.116.1",
+      "version": "1.118.1",
       "files": {
         "flutter_native_splash.yaml": "d469a133b5e1631d6ba811b048d290449224075edad2153189cfb2edc3f4d100",
         "android/app/src/main/res/font/montserrat_extrabolditalic.ttf": "d38bac61eda8d8c002b1a852f5368901a085fbe1d844b5e0a149b674e22e2cdd",
@@ -2377,7 +2377,7 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.116.1",
+      "version": "1.118.1",
       "source_hash": "d003c10bdfcf4fc0"
     },
     "comms": {

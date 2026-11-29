@@ -18,6 +18,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
+import 'package:remixicon/remixicon.dart';
 
 /// Small dialogs the manager booking screens share.
 
@@ -42,50 +44,44 @@ Future<Map<String, String>?> promptBookingFields(
   required String title,
   required List<BookingPromptField> fields,
 }) async {
-  final isDark = Theme.of(context).brightness == Brightness.dark;
   final controllers = {
     for (final f in fields) f.key: TextEditingController(text: f.initial),
   };
-  final textColor = isDark ? AppStyle.white : AppStyle.black;
-  final result = await showDialog<Map<String, String>>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: isDark ? AppStyle.mainBackDark : AppStyle.white,
-      title: Text(title, style: AppStyle.interSemi(size: 16, color: textColor)),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final f in fields)
-            Padding(
-              padding: EdgeInsets.only(bottom: 10.h),
-              child: TextField(
-                controller: controllers[f.key],
-                keyboardType:
-                    f.numeric ? TextInputType.number : TextInputType.text,
-                autofocus: f == fields.first,
-                style: AppStyle.interNormal(size: 14, color: textColor),
-                decoration: InputDecoration(
-                  labelText: f.label,
-                  labelStyle:
-                      AppStyle.interNormal(size: 13, color: AppStyle.textGrey),
-                ),
+  final result = await showAppSheet<Map<String, String>>(
+    context,
+    (ctx) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSheetHead(icon: Remix.edit_line, title: title),
+        for (final f in fields)
+          Padding(
+            padding: EdgeInsets.only(bottom: 10.h),
+            child: TextField(
+              controller: controllers[f.key],
+              keyboardType:
+                  f.numeric ? TextInputType.number : TextInputType.text,
+              autofocus: f == fields.first,
+              style: AppStyle.interNormal(size: 14, color: AppSheetLook.of(ctx).ink),
+              decoration: InputDecoration(
+                labelText: f.label,
+                labelStyle:
+                    AppStyle.interNormal(size: 13, color: AppStyle.textGrey),
               ),
             ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(),
-          child: Text(AppHelpers.getTranslation(TrKeys.cancel)),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop({
+          ),
+        const SizedBox(height: 6),
+        AppSheetButton(
+          AppHelpers.getTranslation(TrKeys.save),
+          onTap: () => Navigator.of(ctx).pop({
             for (final e in controllers.entries) e.key: e.value.text.trim(),
           }),
-          child: Text(
-            AppHelpers.getTranslation(TrKeys.save),
-            style: AppStyle.interSemi(size: 14, color: AppStyle.primary),
-          ),
+        ),
+        const SizedBox(height: 10),
+        AppSheetButton(
+          AppHelpers.getTranslation(TrKeys.cancel),
+          kind: AppSheetButtonKind.outline,
+          onTap: () => Navigator.of(ctx).pop(),
         ),
       ],
     ),
@@ -101,42 +97,16 @@ Future<bool> confirmBooking(
   BuildContext context, {
   required String title,
   String? body,
-}) async {
-  final isDark = Theme.of(context).brightness == Brightness.dark;
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: isDark ? AppStyle.mainBackDark : AppStyle.white,
-      title: Text(
-        title,
-        style: AppStyle.interSemi(
-          size: 16,
-          color: isDark ? AppStyle.white : AppStyle.black,
-        ),
-      ),
-      content: body == null
-          ? null
-          : Text(
-              body,
-              style: AppStyle.interNormal(size: 14, color: AppStyle.textGrey),
-            ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(AppHelpers.getTranslation(TrKeys.cancel)),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(
-            AppHelpers.getTranslation(TrKeys.yes),
-            style: AppStyle.interSemi(size: 14, color: AppStyle.red),
-          ),
-        ),
-      ],
-    ),
-  );
-  return ok ?? false;
-}
+}) =>
+    askAppConfirm(
+      context,
+      icon: Remix.question_line,
+      tag: AppHelpers.getTranslation(TrKeys.confirm),
+      title: title,
+      sub: body,
+      yes: AppHelpers.getTranslation(TrKeys.yes),
+      no: AppHelpers.getTranslation(TrKeys.cancel),
+    );
 
 /// Time picker returning the Frappe Time form "HH:mm:00", or null.
 Future<String?> pickBookingClock(BuildContext context, String current) async {

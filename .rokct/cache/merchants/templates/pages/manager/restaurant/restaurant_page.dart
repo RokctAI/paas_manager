@@ -41,6 +41,7 @@ import 'package:merchants_sdk/src/manager/application/restaurant/restaurant_prov
 import 'package:merchants_sdk/src/manager/presentation/restaurant/restaurant_hub_plane_flow.dart';
 import 'package:merchants_sdk/src/manager/presentation/restaurant/shop_title_row.dart';
 import 'package:merchants_sdk/src/manager/utils/restaurant_helpers.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 // Composer seams (sdk_installer_base.py update_layout_integrations): an
 // SDK that this page never imports (ADR-005 - SDKs import only base)
 // claims an import slot through its manifest 'integrations' entry; the
@@ -596,9 +597,9 @@ class MerchantSectionsList extends StatelessWidget {
             title: AppHelpers.getTranslation(TrKeys.deleteAccount),
             icon: Remix.logout_box_r_line,
             onTap: () {
-              AppHelpers.showCustomModalBottomSheet(
-                context: context,
-                modal: const LogoutModal(isDeleteAccount: true),
+              showAppSheet<void>(
+                context,
+                (_) => const LogoutModal(isDeleteAccount: true),
               );
             },
           ),

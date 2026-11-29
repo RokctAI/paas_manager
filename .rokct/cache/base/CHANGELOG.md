@@ -1,3 +1,7 @@
+## 1.118.1
+
+- feat: shared AppSheet (app_sheet.dart): showAppSheet, askAppMenu, askAppConfirm, AppSheetHead, AppSheetOption, AppSheetButton, in the Delete account look (Ray, 2026-11-29: no plain Material list sheets or AlertDialogs anywhere). AppHelpers.showAlertDialog shows its child in the sheet; ComingSoonDialog is the sheet body.
+
 ## 1.116.1
 
 - fix: release builds failed to compile (AssetBundle not imported in whats_new.dart).

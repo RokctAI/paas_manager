@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
@@ -279,40 +280,16 @@ class KitchenDetailPane extends ConsumerWidget {
 
   Future<void> _confirmCancel(BuildContext context, WidgetRef ref) async {
     final notifier = ref.read(kitchenProvider.notifier);
-    final bool? confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppStyle.cardFor(Theme.of(context).brightness),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: AppStyle.strokeFor(Theme.of(context).brightness)),
-        ),
-        content: Text(
-          AppHelpers.getTranslation(TrKeys.areYouSure),
-          style: AppStyle.interNormal(size: 14, color: AppStyle.inkFor(Theme.of(context).brightness)),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              AppHelpers.getTranslation(TrKeys.cancel),
-              style: AppStyle.interSemi(
-                size: 13,
-                color: AppStyle.secondaryInkFor(Theme.of(context).brightness),
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              AppHelpers.getTranslation(TrKeys.cancelOrder),
-              style: AppStyle.interSemi(size: 13, color: AppStyle.red),
-            ),
-          ),
-        ],
-      ),
+    final bool confirmed = await askAppConfirm(
+      context,
+      icon: Remix.close_circle_line,
+      tag: AppHelpers.getTranslation(TrKeys.cancelOrder),
+      title: AppHelpers.getTranslation(TrKeys.areYouSure),
+      yes: AppHelpers.getTranslation(TrKeys.cancelOrder),
+      no: AppHelpers.getTranslation(TrKeys.cancel),
+      danger: true,
     );
-    if (confirmed == true) {
+    if (confirmed) {
       await notifier.cancelOrder();
     }
   }
