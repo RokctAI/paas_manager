@@ -205,8 +205,8 @@ void registerScreen() {}
 /// route, not just the sheet.
 ///
 /// It is the PAGE because the sheet is not a screen. `LoginScreen` is reached
-/// exactly one way in the app: as the `modal:` argument of
-/// `AppHelpers.showCustomModalBottomSheet`, called from the Login button of
+/// exactly one way in the app: in the shared sheet (`showAppSheet`),
+/// opened from the Login button of
 /// `LoginPage` - the only reference to the class anywhere in auth_sdk. The
 /// page underneath is what paints the sign-in surface. On a compact window it
 /// draws the app's splash artwork FULL-BLEED behind everything
@@ -274,8 +274,8 @@ Widget buildScreen({required bool dark, Widget? screen}) {
 }
 
 /// Opens the sign-in sheet the way the app opens it: by tapping [LoginPage]'s
-/// Login button, which calls `AppHelpers.showCustomModalBottomSheet` with
-/// `const LoginScreen()`.
+/// Login button, which opens `const LoginScreen()` in the shared sheet
+/// (`showAppSheet`).
 ///
 /// Driving the real button rather than pushing a route by hand is the point -
 /// the sheet's constraints, its `maxHeight: screenHeight - 200`, its rounded
@@ -347,11 +347,6 @@ List<ElementSpec> elementSpecs() {
     // --- the sheet ----------------------------------------------------------
     // Every finder below is scoped to the sheet subtree: the page behind it
     // has widgets of the same types (CustomButton most of all).
-    ElementSpec(
-      key: 'auth.login.sheet_header',
-      label: 'Sheet header - title and close affordance',
-      finder: _inSheet(find.byType(AppBarBottomSheet)),
-    ),
     ElementSpec(
       key: 'auth.login.phone_field',
       label: 'Phone field - country picker, flag, dial code',
