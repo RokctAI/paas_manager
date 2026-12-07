@@ -13,12 +13,15 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
 import 'package:remixicon/remixicon.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:base_sdk/src/presentation/adaptive/planes.dart';
 import 'package:base_sdk/src/presentation/components/floating_nav/floating_bottom_nav.dart';
@@ -80,6 +83,21 @@ class _ReceiptPreviewPageState extends ConsumerState<ReceiptPreviewPage> {
   /// A finish in flight — the buttons ignore re-taps.
   bool _finishing = false;
 
+  /// The slip, for sharing it as a picture.
+  final GlobalKey _slip = GlobalKey();
+
+  /// Shares the slip as a picture through the device's share list (Ray,
+  /// render approved 2026-12-07). It records nothing: the sale still
+  /// finishes with one of the buttons below.
+  Future<void> _share() async {
+    final box = _slip.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    if (box == null) return;
+    final img = await box.toImage(pixelRatio: 1080 / box.size.width);
+    final png = await img.toByteData(format: ui.ImageByteFormat.png);
+    if (png == null) return;
+    await Share.shareXFiles([XFile.fromData(png.buffer.asUint8List(), mimeType: 'image/png', name: 'receipt.png')]);
+  }
+
   PosOrdersFacade? get _posOrders => GetIt.I.isRegistered<PosOrdersFacade>()
       ? GetIt.I<PosOrdersFacade>()
       : null;
@@ -134,7 +152,7 @@ class _ReceiptPreviewPageState extends ConsumerState<ReceiptPreviewPage> {
                   delegate: SliverChildListDelegate([
                     _header(context),
                     20.verticalSpace,
-                    ReceiptSlip(receipt: widget.receipt),
+                    RepaintBoundary(key: _slip, child: ReceiptSlip(receipt: widget.receipt)),
                     24.verticalSpace,
                     _finishButtons(context),
                     120.verticalSpace,
@@ -204,6 +222,28 @@ class _ReceiptPreviewPageState extends ConsumerState<ReceiptPreviewPage> {
               textAlign: TextAlign.center,
               style: AppStyle.interSemi(size: 16, color: AppStyle.blackColor),
             ),
+          ),
+        ),
+        14.verticalSpace,
+        GestureDetector(
+          key: const Key('posReceiptShare'),
+          onTap: () => unawaited(_share()),
+          child: Container(
+            width: double.infinity,
+            height: 56.r,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: AppStyle.inkFor(Theme.of(context).brightness), width: 1.r),
+            ),
+            alignment: Alignment.center,
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Remix.share_line, size: 18.r, color: AppStyle.inkFor(Theme.of(context).brightness)),
+              8.horizontalSpace,
+              Text(
+                AppHelpers.getTranslation(TrKeys.share),
+                style: AppStyle.interSemi(size: 16, color: AppStyle.inkFor(Theme.of(context).brightness)),
+              ),
+            ]),
           ),
         ),
         14.verticalSpace,
