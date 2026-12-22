@@ -8,7 +8,6 @@ The following syntax errors were found during the build process:
 - 77:5: Expected to find ';'.
 - And 1 more.
 
-
 ## Failure record
 
 | Field | Value |
@@ -60,7 +59,7 @@ The following syntax errors were found during the build process:
 
 <details><summary>Log tail</summary>
 
-````
+````text
   firebase_remote_config_platform_interface 2.0.0 (3.1.0 available)
   firebase_remote_config_web 1.8.9 (1.11.0 available)
   fixnum 1.1.0 (1.1.1 available)
