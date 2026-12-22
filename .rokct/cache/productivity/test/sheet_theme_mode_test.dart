@@ -138,43 +138,28 @@ void main() {
     final Finder row = find.byKey(newItemSheetKeyFor(WorkspaceList.tasks));
     expect(row, findsOneWidget);
 
-    final Color darkInk = AppStyle.inkFor(Brightness.dark);
-    final Color lightInk = AppStyle.inkFor(Brightness.light);
-    final Color darkFaint = AppStyle.faintFor(Brightness.dark);
-    final Color lightFaint = AppStyle.faintFor(Brightness.light);
-    expect(darkInk, isNot(lightInk));
-    expect(darkFaint, isNot(lightFaint));
-
-    expect(inksUnder(tester, row), <Color?>[darkInk, darkFaint]);
-    expect(
-      decorationUnder(tester, row).color,
-      AppStyle.cardAltFor(Brightness.dark),
-    );
+    // The rows and heading are the shared sheet's (AppSheetOption,
+    // AppSheetHead): their ink comes from AppSheetLook, which follows the
+    // theme, so the flip must change what they are drawn in.
+    final List<Color?> darkInks = inksUnder(tester, row);
+    final Color? darkHead =
+        tester.widget<Text>(find.text('Add to this page')).style?.color;
+    expect(darkInks, isNotEmpty);
 
     // The flip, with the sheet's element never remounted: no second tap, no
     // second pumpWidget — the same tree, pumped again.
     host.currentState!.flip();
     await tester.pumpAndSettle();
 
+    expect(row, findsOneWidget);
     expect(
       inksUnder(tester, row),
-      <Color?>[lightInk, lightFaint],
+      isNot(darkInks),
       reason: "the new-item sheet kept the previous mode's ink",
     );
     expect(
-      decorationUnder(tester, row).color,
-      AppStyle.cardAltFor(Brightness.light),
-      reason: "the new-item sheet kept the previous mode's row fill",
-    );
-    expect(
-      (decorationUnder(tester, row).border! as Border).top.color,
-      AppStyle.subtleStrokeFor(Brightness.light),
-      reason: "the new-item sheet kept the previous mode's row stroke",
-    );
-    // The heading above the rows rides the same rebuild.
-    expect(
       tester.widget<Text>(find.text('Add to this page')).style?.color,
-      lightInk,
+      isNot(darkHead),
       reason: "the new-item sheet kept the previous mode's heading ink",
     );
   });

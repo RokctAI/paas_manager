@@ -26,7 +26,10 @@ export 'src/handlers/log_redaction.dart';
 export 'src/handlers/network_exceptions.dart';
 export 'src/handlers/network_helpers.dart';
 export 'src/handlers/platform_gateway.dart';
+// Where the hub's own cmds answer (the platform address names it), for every app.
+export 'src/handlers/platform_hub.dart';
 export 'src/handlers/token_interceptor.dart';
+export 'src/handlers/token_refresh_service.dart';
 
 // Constants + assets
 export 'src/constants/app_constants.dart';
@@ -43,6 +46,7 @@ export 'src/presentation/theme/app_theme.dart';
 export 'src/presentation/components/app_sheet.dart';
 export 'src/presentation/components/new_version_sheet.dart';
 export 'src/presentation/components/glance_card.dart';
+export 'src/presentation/components/bubble_border.dart';
 export 'src/presentation/components/expandable_content.dart';
 export 'src/presentation/components/blur_wrap.dart';
 export 'src/presentation/components/return_to_launcher_scope.dart';
@@ -68,8 +72,6 @@ export 'src/presentation/components/category_tab_bar_item.dart';
 export 'src/presentation/components/custom_date_picker.dart';
 export 'src/presentation/components/filter_screen.dart';
 export 'src/presentation/components/helper/common_image.dart';
-export 'src/presentation/components/helper/modal_drag.dart';
-export 'src/presentation/components/helper/modal_wrap.dart';
 export 'src/presentation/components/helper/shop_bordered_avatar.dart';
 export 'src/presentation/components/loading/loading_list.dart';
 export 'src/presentation/components/loading/tab_bar_loading.dart';
@@ -108,6 +110,9 @@ export 'src/presentation/pages/profile/profile_host_scope.dart';
 export 'src/presentation/pages/profile/profile_section.dart';
 export 'src/presentation/pages/profile/profile_section_navigator.dart';
 export 'src/presentation/pages/profile/profile_section_registry.dart';
+export 'src/presentation/pages/connectors/connectors_section.dart';
+export 'src/presentation/pages/connectors/connectors_page.dart';
+export 'src/application/connectors/email_connector.dart';
 export 'src/presentation/pages/profile/widgets/app_usage_badge.dart';
 export 'src/presentation/pages/profile/widgets/base_profile_footer.dart';
 export 'src/presentation/pages/profile/widgets/data_usage_badge.dart';
@@ -122,12 +127,18 @@ export 'src/presentation/pages/profile/widgets/profile_theme_toggle.dart';
 // Kernel services
 export 'src/services/app_connectivity.dart';
 export 'src/services/minimum_build.dart';
+export 'src/services/app_error_reporter.dart';
 export 'src/services/new_version.dart';
+export 'src/services/new_version_watch.dart';
 export 'src/services/load_silence.dart';
 export 'src/services/app_ui_keys.dart';
 export 'src/services/route_memory.dart';
 export 'src/services/app_rating.dart';
 export 'src/presentation/components/app_rating_sheet.dart';
+export 'src/services/check_in.dart';
+export 'src/presentation/components/check_in_card.dart';
+// Whether the app can reach the server, for every app (queue item 162).
+export 'src/presentation/components/connection_dot/app_connection_dot.dart';
 export 'src/presentation/components/app_licences_sheet.dart';
 export 'src/services/customer_cart_store.dart';
 export 'src/services/error_presenter.dart';
@@ -137,6 +148,8 @@ export 'src/services/app_helpers.dart';
 export 'src/services/key_sound.dart';
 export 'src/services/local_storage.dart';
 export 'src/services/remembered_account.dart';
+// Which SDKs the signed-in business's plan gives it, so any app can hide what it may not use.
+export 'src/services/sdk_access.dart';
 // The fleet's only demo switch: a server-marked demo account signed in
 // through the real backend, OR the guided-tour build (AppConstants.isTour).
 export 'src/services/demo_session.dart';
@@ -160,6 +173,7 @@ export 'src/services/restore_credential_service.dart';
 // Shared sign-in between same-key fleet apps (transport; auth_sdk plugs
 // in what is handed over).
 export 'src/services/session_handoff.dart';
+export 'src/services/incoming_links.dart';
 export 'src/services/storage_keys.dart';
 export 'src/services/tr_keys.dart';
 export 'src/services/bundled_translations.dart';

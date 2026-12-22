@@ -12,9 +12,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:productivity_sdk/src/common/presentation/notes/notes_list_controls.dart';
 import 'package:remixicon/remixicon.dart';
@@ -57,6 +55,12 @@ String newItemSheetLabelFor(WorkspaceList list) => switch (list) {
   WorkspaceList.notes => 'New note',
 };
 
+/// The line under each row: what that kind of item holds.
+String newItemSheetSubFor(WorkspaceList list) => switch (list) {
+  WorkspaceList.tasks => 'A to-do with a deadline, steps and a reminder',
+  WorkspaceList.notes => 'Plain text, kept on this device',
+};
+
 class _NewItemSheet extends StatelessWidget {
   const _NewItemSheet();
 
@@ -67,94 +71,33 @@ class _NewItemSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A BuildContext lookup for the mode, not the app-wide AppStyle.isDark
-    // static (Ray, 2026-09-19: "glance doesnt change test immediately
-    // untill you come back if you switched theme mode").
-    //
-    // This sheet is the page built by a [showModalBottomSheet] route, and a
-    // route caches the page it built: the builder above runs once, when the
-    // sheet opens, so an ancestor rebuild provably never reaches this
-    // element — the same boundary a `const` child is. AppStyle's
-    // mode-resolving statics are not an inherited widget either, so with
-    // nothing else asked for the mode a flip made while the sheet is open
-    // scheduled no rebuild of it and every row kept the previous mode's
-    // fill, stroke and ink. Reading the inherited theme here makes this
-    // element a dependent, so the flip itself restyles the open sheet, and
-    // the mode is read ONCE here and handed to [_row] rather than each row
-    // asking a static again.
-    final Brightness brightness = Theme.of(context).brightness;
-
+    // The shared head and rows read the sheet's look from the theme, so a
+    // mode flip while the sheet is open restyles it (Ray, 2026-09-19).
     return SafeArea(
+      top: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 16.h),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text(
-              'Add to this page',
-              style: AppStyle.interSemi(
-                size: 16,
-                color: AppStyle.inkFor(brightness),
-              ),
+            const AppSheetHead(
+              icon: Remix.add_line,
+              tag: 'New',
+              title: 'Add to this page',
+              sub: 'Start a task or a note from here.',
             ),
-            12.verticalSpace,
             for (final WorkspaceList list in _order)
-              _row(context, list, brightness),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// One choice, in the snooze sheet's row language: a label, a caption and
-  /// the whole row as the target.
-  ///
-  /// [brightness] is the mode the inherited theme reports, read once in
-  /// [build]; every colour role here resolves against it rather than
-  /// against AppStyle's app-wide flag.
-  Widget _row(BuildContext context, WorkspaceList list, Brightness brightness) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 8.h),
-      child: GestureDetector(
-        key: newItemSheetKeyFor(list),
-        onTap: () => Navigator.of(context).pop(list),
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: AppStyle.cardAltFor(brightness),
-            borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(color: AppStyle.subtleStrokeFor(brightness)),
-          ),
-          child: Row(
-            children: <Widget>[
-              Icon(
-                list == WorkspaceList.notes
+              AppSheetOption(
+                key: newItemSheetKeyFor(list),
+                icon: list == WorkspaceList.notes
                     ? Remix.sticky_note_line
                     : Remix.checkbox_circle_line,
-                size: 16.r,
-                color: AppStyle.secondaryInkFor(brightness),
+                title: newItemSheetLabelFor(list),
+                sub: newItemSheetSubFor(list),
+                onTap: () => Navigator.of(context).pop(list),
               ),
-              10.horizontalSpace,
-              Expanded(
-                child: Text(
-                  newItemSheetLabelFor(list),
-                  style: AppStyle.interSemi(
-                    size: 13,
-                    color: AppStyle.inkFor(brightness),
-                  ),
-                ),
-              ),
-              Text(
-                WorkspaceListSegment.labelFor(list),
-                style: AppStyle.interNormal(
-                  size: 11,
-                  color: AppStyle.faintFor(brightness),
-                ),
-              ),
-            ],
-          ),
+          ],
         ),
       ),
     );

@@ -245,6 +245,10 @@ void main() {
         contains(
           'Positioned.fill( child: Align( '
           'alignment: Alignment.bottomCenter, '
+          // The coach-mark anchor (base_sdk GuideAnchor, productivity_sdk
+          // 1.9.2) wraps the plus so the guide can point at it; it adds no
+          // layout of its own.
+          "child: GuideAnchor( id: 'productivity.tasks.new', "
           'child: ProductivityPlusNav(',
         ),
       );

@@ -16,6 +16,14 @@
 // (backend keys). Backend-served rows always win; this is the offline/
 // unseeded fallback consulted by base_sdk's BundledTranslations registry.
 const Map<String, String> kProductivityEnTranslations = {
+  // The company goals board (queue item 167).
+  'productivity_this_quarter': "This quarter",
+  'productivity_this_week': "This week",
+  'productivity_goal_on_track': "On track",
+  'productivity_goal_behind': "Behind",
+  'productivity_goal_off_track': "Off track",
+  'productivity_goal_aim': "aim",
+
   // Hardcoded UI copy moved to trkeys (Ray, 2026-11-20).
   'productivity_task_reminder': 'Task Reminder',
   'productivity_write_it_down': 'Write it down…',

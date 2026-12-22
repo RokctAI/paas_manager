@@ -1,6 +1,8 @@
 {
   "name": "productivity_sdk",
-  "version": "1.12.0",
+  "version": "1.14.0",
+  "_comment_version_1_14_0": "1.13.0 -> 1.14.0: the company goals board moves here from the Sticks app (queue item 167): GoalsBoard data, GoalsBoardRepository over this SDK's own tenant.api.get_goals_board, and GoalsBoardView (the quarter's goals and the week's numbers) with GoalsBoardLook / GoalsBoardWords so an app can draw it in its own look. Six productivity_* tr_keys with English and Afrikaans copy.",
+  "_comment_version_1_13_0": "1.12.0 -> 1.13.0: notes go to the server like tasks (NoteSync: note.upsert / note.delete outbox ops, api.productivity.*_personal_note), NoteRepositoryImpl.syncNow uploads the notes already on the phone once and pulls the server's back; TodoRepositoryImpl.syncNow sends every synced task once more after the pull, since Pulsar kept no owner on them before productivity pulsar 0.2.0 / projects pulsar 0.1.10 (Ray, 2026-12-19: notes and tasks lost on a reinstall).",
   "_comment_version_1_12_0": "1.11.1 -> 1.12.0: task camera/gallery picker, new-item and snooze sheets use base_sdk app_sheet.dart (their rows unchanged). Needs base_sdk 1.118.2.",
   "_comment_version_1_11_0": "1.10.1 -> 1.11.0: feat(i18n). Hardcoded UI copy goes through trkeys (Ray, 2026-11-20): new productivity_* tr_keys with bundled English and Afrikaans copy. Existing keys unchanged.",
   "_comment_version_1_10_0": "1.9.4 -> 1.10.0: demo data fits the app (Ray, 2026-11-13: \"Can productivity sdk have or show relevant data by app?\"). templates/demo_profiles/<profile>/ holds a school (supacharge), shop (manager), assistant (sticks) and personal (launcher) set of the plan, KPI and mastery fixtures plus demo_profile.json (the tour's day-of-tasks seed). Each is an installs entry scoped with app_types to that app and listed AFTER the default fixture install, so in that app it overwrites the same file names in assets/demo/productivity; every other app (rokct and any new one) keeps the default water-business set unchanged. No code or cmd changes; the tour fragment reads assets/demo/productivity/demo_profile.json for its task rows.",
@@ -174,7 +176,13 @@
     "productivityTomorrowMorning": "productivity_tomorrow_morning",
     "productivityNextWeek": "productivity_next_week",
     "productivityPickATime": "productivity_pick_a_time",
-    "productivityDeleteNote": "productivity_delete_note"
+    "productivityDeleteNote": "productivity_delete_note",
+    "productivityThisQuarter": "productivity_this_quarter",
+    "productivityThisWeek": "productivity_this_week",
+    "productivityGoalOnTrack": "productivity_goal_on_track",
+    "productivityGoalBehind": "productivity_goal_behind",
+    "productivityGoalOffTrack": "productivity_goal_off_track",
+    "productivityGoalAim": "productivity_goal_aim"
   },
   "_comment_tr_keys": "Design strip section 47 (47a-47d, 47h, 47i): the compose lane's 'From template' row and its six chips, plus the one line frame 47d's gate says under them while the plant is not yet described. The composer injects these into base_sdk's TrKeys, so the installed tasks page reads them as TrKeys.<name>; this SDK's own lib never references them (its tests run on a bare checkout). Checked against base_sdk's hand-written keys and every other SDK manifest in the fleet: no collision. The step names and instructions inside the templates are DATA on the task map (paas_pos's own strings, verbatim), not copy, and  carry no key. The last two are the /tasks plus's own label on the floating nav - the string base_sdk reads out as `Semantics(label:)` and shows as the long-press `Tooltip(message:)`, which is exactly what adaptive_bar.md §8 reaches: no hardcoded user-facing strings, INCLUDING accessibility labels. `ProductivityPlusNav` asks for these two BY VALUE rather than as `TrKeys.<name>`, because this SDK's lib runs on a bare checkout where nothing has been injected - the same shape launch_sdk's `LauncherAppItem` uses for `use_as_phone`. Unserved, `AppHelpers.humanizeTrKey` renders them New task and New note, the words the new-item sheet already uses, so English is unchanged and only other locales gain.",
   "_comment_routes_vision": "Design strip section 41 (the M2 vision cluster, approved 2026-08-30): /vision hosts the plan on a page (41a) with the objective drill in its last plane (41b) and the stacked phone fold (41d); /vision/mastery hosts personal mastery (41c). Both are pushed pages from the productivity gate (approved 7e) and draw the corner back pill themselves. View-first: they read the productivity module's six get_* methods through the platform gateway and write nothing - the legacy add/edit dialogs are write endpoints to add at build time. Other SDKs open them by route path and never import productivity_sdk (ADR-005).",

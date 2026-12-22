@@ -27,4 +27,12 @@ class ProductivityTrKeys {
   static const String productivityNextWeek = 'productivity_next_week';
   static const String productivityPickATime = 'productivity_pick_a_time';
   static const String productivityTomorrowMorning = 'productivity_tomorrow_morning';
+
+  // The company goals board (queue item 167, moved from the Sticks app).
+  static const String productivityThisQuarter = 'productivity_this_quarter';
+  static const String productivityThisWeek = 'productivity_this_week';
+  static const String productivityGoalOnTrack = 'productivity_goal_on_track';
+  static const String productivityGoalBehind = 'productivity_goal_behind';
+  static const String productivityGoalOffTrack = 'productivity_goal_off_track';
+  static const String productivityGoalAim = 'productivity_goal_aim';
 }

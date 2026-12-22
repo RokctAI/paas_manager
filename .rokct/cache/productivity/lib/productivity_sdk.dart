@@ -102,6 +102,7 @@ export 'src/common/application/tasks/task_recurrence.dart';
 export 'src/common/domain/interface/note_repository_facade.dart';
 export 'src/common/infrastructure/database/notes_table.dart';
 export 'src/common/infrastructure/repositories/note_repository_impl.dart';
+export 'src/common/infrastructure/services/note_sync.dart';
 export 'src/common/presentation/notes/note_view_model.dart';
 export 'src/common/presentation/notes/note_card.dart';
 export 'src/common/presentation/notes/notes_list_controls.dart';
@@ -120,3 +121,7 @@ export 'src/common/application/tasks/initial_status_filter.dart';
 // because that hook body is composed into the HOST's main.dart, which reaches
 // this package only through this barrel.
 export 'src/common/application/session/productivity_session_end.dart';
+
+export 'src/common/models/data/goals_board_data.dart';
+export 'src/common/infrastructure/repositories/goals_board_repository.dart';
+export 'src/common/presentation/goals/goals_board_view.dart';

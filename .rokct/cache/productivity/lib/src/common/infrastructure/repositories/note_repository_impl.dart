@@ -19,18 +19,18 @@ import 'package:uuid/uuid.dart';
 
 import '../../domain/interface/note_repository_facade.dart';
 import '../database/productivity_owner_scope.dart';
+import '../services/note_sync.dart';
 import '../services/productivity_backup.dart';
 
-/// The notes surface's store — the tasks store's pattern, minus the half
-/// that exists only for the server.
+/// The notes surface's store — the tasks store's pattern.
 ///
-/// `TodoRepositoryImpl` writes drift, then drops an op in the SyncEngine
-/// outbox without waiting for it. This writes drift and stops, because
-/// there is no note endpoint to drain into: notes are local to the device
-/// (see `NoteRepositoryFacade`). Everything else is the same shape — one
-/// row per note, a debugPrint on a failed read or write rather than a
-/// throw that would take the list down with it, and an id minted here
-/// when the caller brought none.
+/// Like `TodoRepositoryImpl` it writes drift, then drops an op in the
+/// SyncEngine outbox without waiting for it ([NoteSync]), so the person's
+/// notes reach the server and a reinstall or a new phone gets them back
+/// ([syncNow]; Ray, 2026-12-19). One row per note, a debugPrint on a failed
+/// read rather than a throw that would take the list down with it, and an
+/// id minted here when the caller brought none. The id is the note's
+/// client_id on the server.
 class NoteRepositoryImpl implements NoteRepositoryFacade {
   NoteRepositoryImpl(this._database);
 
@@ -116,8 +116,21 @@ class NoteRepositoryImpl implements NoteRepositoryFacade {
       debugPrint('Error saving note $id: $e');
       rethrow;
     }
+    // The note is saved; queueing its push is a second local write, and a
+    // failure there must not turn the save into a failure.
+    try {
+      await NoteSync.queueUpsert(stored);
+    } catch (e) {
+      debugPrint('Error queueing note push for $id: $e');
+    }
     return stored;
   }
+
+  /// Uploads this phone's notes the first time, pushes what waits and pulls
+  /// what changed on the server. Never throws; true when the pull changed a
+  /// note here. Not on [NoteRepositoryFacade], so hosts that keep notes in
+  /// memory need nothing new.
+  Future<bool> syncNow() => NoteSync.syncNow(_database);
 
   @override
   Future<void> deleteNote(String id) async {
@@ -132,6 +145,12 @@ class NoteRepositoryImpl implements NoteRepositoryFacade {
           .go();
     } catch (e) {
       debugPrint('Error deleting note $id: $e');
+      return;
+    }
+    try {
+      await NoteSync.queueDelete(id);
+    } catch (e) {
+      debugPrint('Error queueing note delete for $id: $e');
     }
   }
 
@@ -180,6 +199,16 @@ class NoteRepositoryImpl implements NoteRepositoryFacade {
     } catch (e) {
       debugPrint('Error importing notes: $e');
       rethrow;
+    }
+    // Restored notes go up like typed ones. All notes are queued, read back
+    // from the store, because a restored note may have been given its id
+    // above; a note already on the server is only sent once more.
+    try {
+      for (final Map<String, dynamic> note in await loadNotes()) {
+        await NoteSync.queueUpsert(note);
+      }
+    } catch (e) {
+      debugPrint('Error queueing restored notes: $e');
     }
     return added;
   }

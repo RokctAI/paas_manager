@@ -1,3 +1,12 @@
+## 1.14.0
+
+- feat: the company goals board moves here from the Sticks app (queue item 167), so every app with productivity can show it. `GoalsBoard` (the quarter's goals and the newest week's numbers), `GoalsBoardRepository` over this SDK's own `tenant.api.get_goals_board`, and `GoalsBoardView`, which an app dresses in its own look with `GoalsBoardLook` and its own words with `GoalsBoardWords` (by default AppStyle and six new `productivity_*` tr_keys, English and Afrikaans). Built by Claude Duet.
+
+## 1.13.0
+
+- feat: notes are kept on the person's server as well as the phone, so a reinstall or a new phone gets them back (Ray 2026-12-19: "Notes I think and tasks are still app local only ... if you reinstall app they are gone"). Every save and delete queues a push (note.upsert, note.delete) through the SyncEngine outbox to api.productivity.sync_personal_note / delete_personal_note; `NoteRepositoryImpl.syncNow` uploads the notes already on the phone once, pushes what waits and pulls the server's notes back under the ids they had. The newer edit wins. `NoteSync.registerHandlers` attaches the handlers (ProductivitySdkDependencies calls it).
+- fix: `TodoRepositoryImpl.syncNow` sends every synced task once more, after the pull. Pulsar kept no owner on a synced task before productivity pulsar 0.2.0 and projects pulsar 0.1.10, so tasks a phone had sent never came back on another one. Built by Claude Duet.
+
 ## 1.12.0
 
 - feat: task camera/gallery picker uses the shared app menu (TrKeys takePhoto, chooseFromLibrary); new-item and snooze sheets use the shared app sheet with their rows unchanged. Needs base_sdk 1.118.2.

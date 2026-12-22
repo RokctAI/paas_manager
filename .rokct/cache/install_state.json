@@ -1,7 +1,7 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.123.0",
+      "version": "1.134.2",
       "files": {
         "flutter_native_splash.yaml": "d469a133b5e1631d6ba811b048d290449224075edad2153189cfb2edc3f4d100",
         "android/app/src/main/res/font/montserrat_extrabolditalic.ttf": "d38bac61eda8d8c002b1a852f5368901a085fbe1d844b5e0a149b674e22e2cdd",
@@ -63,8 +63,8 @@
         "assets/svgs/adress.svg": "774120f4d4cd801898852fc3062683a456a8c07bf8253a0c608fc5429f604697",
         "lib/presentation/theme/theme.dart": "dccd0527934c068d0b8ef48d7d0677d068d1054e7fcc1e1eea1f6682912bfcd5",
         "lib/presentation/theme/app_style.dart": "a45367fab06abafa465a15d659d631e344f3c1badc06a8880b2298eaf063c535",
-        "lib/main.dart": "1d4d437a0ccca722bf9700dcab76079b3dfdbd0db90395bcfddd56955e164bfa",
-        "lib/presentation/app_widget.dart": "6f1467aa2ad8856d04c178622c04e879f12ab9971354aaaf2d61e3ede3c91de5",
+        "lib/main.dart": "c256739542c8e3b456ad7771eb03946fbb7a21abcefca6fcc957faacd8082129",
+        "lib/presentation/app_widget.dart": "1d24d1be8d32b805c8163053ec8b93ed7556d48f3052c0bf2fb6205344eea3dc",
         "lib/presentation/routes/app_router.dart": "3b99e50c60dab1161ccf14aa381f7481ab1baad0223575df04e4bda89a20464b",
         "lib/presentation/routes/route_pages.dart": "32ab7543d1b94e5b5aedd5a59604a390c373d6e881801c875e37f2ddd001d8c8",
         "android/app/src/main/kotlin/com/app/demo/JuvoApplication.kt": "18870e8ca0b87482d3ad45fecc6211762fde11d19fd46791aba40a49b4d31d07",
@@ -79,8 +79,9 @@
         "android/app/src/main/kotlin/com/app/demo/SessionHandoffBridge.kt": "dce4b6c62147bfce895c9cae5570b8c2c756229700fcfa2cd3dd2d08b43a53e0",
         "android/app/src/main/res/drawable/splash_no_icon.xml": "158735d7d563198af387803ad38ceda355e37bbc65924d36a499f12a4850f969",
         "android/app/src/main/res/values-night/colors.xml": "7326730b7ad77f27409c3fac1737606fdaa3ba7733e738775f174d78fe18d4f3",
-        "android/app/src/main/res/xml/apk_paths.xml": "03e7bcad16a925d2818fd5dffc3e07fe8984ce20e0bf490eb5ca8cdf9aa44727",
-        "android/app/src/main/kotlin/com/app/demo/ApkInstallBridge.kt": "a05bd244481040a27b5137b1d325a50821f4b547ea1fcb5d1c9a14d6926d4287"
+        "android/app/src/main/res/xml/apk_paths.xml": "cbaedc75b46cb3dfe06be342fb6f399ce845ece637e91bba6c99329cc6ce5c80",
+        "android/app/src/main/kotlin/com/app/demo/ApkInstallBridge.kt": "b081fe2b86c6201273c19b5d4f7274e91f508e9a8b9f3b54eb53822250e2fcdf",
+        "android/app/src/main/kotlin/com/app/demo/UpdateWatchBridge.kt": "81bcd996c2dfe3ef824a5d7b68b593f2a7d57d0cf2462b217bed26ae2ad95256"
       },
       "routes": [
         {
@@ -247,7 +248,7 @@
       ]
     },
     "merchants_sdk": {
-      "version": "1.42.0",
+      "version": "1.43.0",
       "files": {
         "assets/audio/notification.wav": "9d62af6f1c8df010941d1daa17162175d87293bd78371c787803b5a11f95cb9d",
         "assets/svgs/menu.svg": "9767d04ac4d157e423f972259a9c2c455a6a629c4098cc9c2fe8f9722451441b",
@@ -264,7 +265,7 @@
         "lib/presentation/components/restaurant/small_weekday_item.dart": "3e43135189e9cec0ee25a7b5f38600a0049e1ae04f1c192f0bab32ab22514ebf",
         "lib/presentation/routes/merchants_adapters.dart": "213d5b9b38f3fe77afed0a7b92f3e90e6fddc1cbd3adc8e529f190b2f9a5fc13",
         "lib/presentation/component/helper/horizontal_image_picker.dart": "3d3899881badec29e56a192b721aa6761568cf988cbefe42f4035d76175e9f21",
-        "lib/presentation/pages/sync_issues/sync_issues_page.dart": "f32930cdf4038a4e70e95b3c820365c18ee27624e571efa3b75a348b3299a261",
+        "lib/presentation/pages/sync_issues/sync_issues_page.dart": "5db1c9da4a08b369baeed206a64ebb6691de5f183a285a2ef7640564e393e482",
         "lib/presentation/pages/billing/billing_page.dart": "5a64906d5b27b939516e8ff2b7e203447139ba7eb01976b33fa9691019d094a5",
         "lib/presentation/pages/billing/checkout_page.dart": "93e541b2550fe7ff6b7541c65eba9b2e3948a3559e9477e91fc5b25de5d53892",
         "lib/presentation/adapters/pos_orders_adapter.dart": "adaaaa7d29143a078bc0f7d49468aa254316b6fabf3ba32f486f8643187b7f82",
@@ -587,7 +588,7 @@
       }
     },
     "products_sdk": {
-      "version": "1.15.0",
+      "version": "1.16.0",
       "files": {
         "lib/presentation/pages/foods/foods_page.dart": "9401a5014f44a21bad4a6ed74c6e9dd5faa224985adfa557a3b37efae2d83a8f",
         "lib/presentation/pages/foods/foods/foods_body.dart": "29f440e213a4b760a3c0af59df8f235161e4925f21b4d01cec798befa566e8ab",
@@ -610,7 +611,7 @@
         "lib/presentation/pages/foods/create/create_product_modal.dart": "feabd82e52bee4f1e30b4bf56081cb2ba2f636272b542b3d6aa4ea6a40799af5",
         "lib/presentation/pages/foods/create/details/create_food_units_modal.dart": "b6507db202f5091f4c355ffa26a2b1248d9aa79bed871a68296683300827f799",
         "lib/presentation/pages/foods/create/details/create_food_details_body.dart": "79f4ed67f472f51675180548835dd9f82a3ee4feaa31fcbadf2328c1cd058bbc",
-        "lib/presentation/pages/foods/create/details/add_category_modal.dart": "3b056bd995e727f9769d676d872b734732e8b2ceae3be01ef2939e6996cae752",
+        "lib/presentation/pages/foods/create/details/add_category_modal.dart": "c5d6c2ae7a6443cc1f42c848e8a6747651ecad747bd19995a9e194d73ae74064",
         "lib/presentation/pages/foods/create/details/food_categories_modal.dart": "4f2a619937e92548ecf874737b2734b447c43e1d33ebcc6663035dd992745a6a",
         "lib/presentation/pages/foods/create/stocks/create_food_edit_extras_modal.dart": "af57735e6538627d2b2d95d8c2e5b830379836012cf308ace188c871db0ae7c7",
         "lib/presentation/pages/foods/create/stocks/create_food_addons_modal.dart": "ec012ece8fe837fef37cae8fba78a49999d25df16e9834d3bc59dad5b08aef55",
@@ -764,10 +765,10 @@
       ]
     },
     "orders_sdk": {
-      "version": "1.35.0",
+      "version": "1.36.0",
       "files": {
         "lib/presentation/pages/orders/orders_home_page.dart": "9c650a3c9172cdf0bfd63ded41222737d1fbe2e4a5f1f1c04f08cde40b7fbcde",
-        "lib/presentation/pages/orders/details/order_details_modal.dart": "9d3950877af89aa220d48a578fa2e6d36868d34940e56ae330607b74fb606bbd",
+        "lib/presentation/pages/orders/details/order_details_modal.dart": "78fa32839d75c37aa2e4affb1e1af98a93a264eeb4d5e465df778d11be9b98d3",
         "lib/presentation/pages/orders/details/price_information.dart": "3a431b5b160442db6f6a62b5db6e82e0af38f974c3ea66d0de3230ae795256d7",
         "lib/presentation/pages/orders/details/image_dialog.dart": "2e07b31689ad02db9bd55e7f06d30377572000265201dbb41e7e03f60caf2548",
         "lib/presentation/pages/orders/widgets/new_orders_body.dart": "b8e906b2b0a66bea78be1b654e4773d2b17b4c6de4a5e7aa4145273b99ee2feb",
@@ -1211,7 +1212,7 @@
       "boot_hooks": []
     },
     "payments_sdk": {
-      "version": "1.4.1",
+      "version": "1.5.0",
       "files": {},
       "routes": [],
       "app_routes": [],
@@ -1274,9 +1275,9 @@
       }
     },
     "subscriptions_sdk": {
-      "version": "1.8.1",
+      "version": "1.9.0",
       "files": {
-        "lib/presentation/pages/subscriptions/subscriptions_page.dart": "62ad148751054677a58355f81412f3e1870ba4866ded0e8fd00e294a131f07d7",
+        "lib/presentation/pages/subscriptions/subscriptions_page.dart": "ee753310880a2eb5a2c1436c557980b04b7f78a8a5c0288f4a890e1be0ff3c4e",
         "lib/presentation/pages/subscriptions/widgets/have_subscription.dart": "f68ad9267204aed05b15d95f5051fe614209166c0bbd0e2751fa684a9a556af3",
         "lib/presentation/pages/subscriptions/widgets/subscriptions_item.dart": "ad96feacc1a8ec815810f5d69f70dfdae5d69cdae475362a8490da8789e3b732",
         "lib/presentation/pages/subscriptions/widgets/payment_dialog.dart": "4c359e1a37b85a2c2ec0a5a436ae711b07ccec02ba4b33a30ca589371c55c1f3",
@@ -1343,9 +1344,9 @@
       ]
     },
     "comms_sdk": {
-      "version": "1.24.0",
+      "version": "1.26.1",
       "files": {
-        "lib/presentation/pages/notification/notification_list_page.dart": "f18e74a809e0c91e0fc6b04ec56e8fae911c2954ad2398846f66a9bf111d5d0c",
+        "lib/presentation/pages/notification/notification_list_page.dart": "9eee6865f23c3695646116bd77075a68a1b69c21371b6e8453e2b446c0ca646b",
         "lib/application/notification/notification_state.dart": "055c8ab42969bad5e418061cbe38699458bfc8b74ea7d4def4a03a18e261b184",
         "lib/application/notification/notification_notifier.dart": "c5c691d1c0f1d476eea96d5a60bac5316fabe8ea0f77412db1d4d409f1e6b748",
         "lib/application/notification/notification_provider.dart": "f18a9bb1e82f0b765471e1c0824f4d2cc34806b9b4458dbf1f137f352809b671",
@@ -1360,7 +1361,9 @@
         "assets/demo/comms/api.system.get_global_settings.json": "bd79ef4bf926cae6e9cf15c508f2aa30b0abc3af7bd98fbe5056ee8d18dee941",
         "assets/demo/comms/api.system.get_currencies.json": "cb70e135ab501697b3c14a767decf891e029f2195fea5f40ae70e00cd64ab95b",
         "assets/demo/comms/api.admin_content.get_admin_faqs.json": "b6224855d5a5496f8aaf3fd07e595fef6bf9071c22a110a444ce4ffe55fd0cda",
-        "assets/demo/comms/api.notification.update_notification_settings.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+        "assets/demo/comms/api.notification.update_notification_settings.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+        "android/app/src/main/kotlin/com/app/demo/NotifyLook.kt": "1e4e0870de98fd142f3bd3d473c38463f11a866d74a87f55e132753d77f27d87",
+        "android/app/src/main/kotlin/com/app/demo/OnePressBridge.kt": "e2808bfd315aaa36389233163f24319fbb444a3202af7f2c68775ae63e1b4374"
       },
       "routes": [
         {
@@ -1483,7 +1486,7 @@
       "boot_hooks": []
     },
     "productivity_sdk": {
-      "version": "1.12.0",
+      "version": "1.14.0",
       "files": {
         "lib/presentation/pages/tasks/tasks_page.dart": "7aa8633e04fc677788fbf1674c2d3e109706b97561a138ddfe92c6d056b1777c",
         "lib/presentation/pages/tasks/task_run_page.dart": "13290b7e876dbfbc401cce8b151f8c4cc58f952f2831d52877b3c4260800db29",
@@ -1643,7 +1646,13 @@
         "productivityTomorrowMorning": "productivity_tomorrow_morning",
         "productivityNextWeek": "productivity_next_week",
         "productivityPickATime": "productivity_pick_a_time",
-        "productivityDeleteNote": "productivity_delete_note"
+        "productivityDeleteNote": "productivity_delete_note",
+        "productivityThisQuarter": "productivity_this_quarter",
+        "productivityThisWeek": "productivity_this_week",
+        "productivityGoalOnTrack": "productivity_goal_on_track",
+        "productivityGoalBehind": "productivity_goal_behind",
+        "productivityGoalOffTrack": "productivity_goal_off_track",
+        "productivityGoalAim": "productivity_goal_aim"
       },
       "host_integration": {
         "android_application_xml": [
@@ -1862,7 +1871,7 @@
       }
     },
     "revenue_sdk": {
-      "version": "1.14.14",
+      "version": "1.15.0",
       "files": {
         "lib/presentation/pages/income/income_page.dart": "a959edeb6ba316cac52004486b2c3a2ca85f9775f05b3a55ec18d4e8f2a28f3c",
         "lib/presentation/pages/income/app_bar_screen.dart": "da70222a0db114f137b0a48e9c8c5086cc369e151d48406913263e4f73c5628a",
@@ -2054,7 +2063,7 @@
       ]
     },
     "auth_sdk": {
-      "version": "1.27.0",
+      "version": "1.29.0",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "2ac2b6adab56b09a0eff1aa19478717f2c632e0415c46ac0c06f04549e77602c",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -2203,7 +2212,7 @@
       ]
     },
     "desktop_sdk": {
-      "version": "1.2.3",
+      "version": "1.3.0",
       "files": {
         "windows/CMakeLists.txt": "43b69fd9eda4cdc4a7873de5a3eddb1fcc09bdac5652fe1de041ee7a38325797",
         "windows/.gitignore": "96345475f1a3c66bd32d28178fba151ab1506b35b1f7857b8f7651863093ea11",
@@ -2380,32 +2389,32 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.123.0",
-      "source_hash": "2a227b562d7ad5df"
+      "version": "1.134.2",
+      "source_hash": "4497a83985b78184"
     },
     "comms": {
-      "version": "1.24.0",
-      "source_hash": "9ca11f845c40c504"
+      "version": "1.26.1",
+      "source_hash": "fd5d46c4320f6aa8"
     },
     "auth": {
-      "version": "1.27.0",
-      "source_hash": "ad8fa9c463c0d476"
+      "version": "1.29.0",
+      "source_hash": "44519468ff6642ef"
     },
     "users": {
       "version": "1.5.4",
-      "source_hash": "eafa0cfc641477bb"
+      "source_hash": "dea944f67241028e"
     },
     "merchants": {
-      "version": "1.42.0",
-      "source_hash": "7584a4f82b5ddc61"
+      "version": "1.43.0",
+      "source_hash": "f500623a824fa926"
     },
     "products": {
-      "version": "1.15.0",
-      "source_hash": "819a08afc25441c7"
+      "version": "1.16.0",
+      "source_hash": "02936d851f2f078c"
     },
     "orders": {
-      "version": "1.35.0",
-      "source_hash": "029f179cdef11a2b"
+      "version": "1.36.0",
+      "source_hash": "1e6fad2ca08ff473"
     },
     "kitchen": {
       "version": "1.6.0",
@@ -2420,20 +2429,20 @@
       "source_hash": "3a9f79ad6c964660"
     },
     "payments": {
-      "version": "1.4.1",
-      "source_hash": "1484f70028b05c7a"
+      "version": "1.5.0",
+      "source_hash": "358ec3d333d816b2"
     },
     "subscriptions": {
-      "version": "1.8.1",
-      "source_hash": "575a4621f0715a1b"
+      "version": "1.9.0",
+      "source_hash": "fb546083ee6d459e"
     },
     "processing": {
       "version": "1.0.2",
       "source_hash": "1de5c2d23853daab"
     },
     "productivity": {
-      "version": "1.12.0",
-      "source_hash": "62c61d892a88f6e9"
+      "version": "1.14.0",
+      "source_hash": "207b179cf49eb13b"
     },
     "calc": {
       "version": "1.4.3",
@@ -2444,8 +2453,8 @@
       "source_hash": "5ce2baf08e959cbe"
     },
     "revenue": {
-      "version": "1.14.14",
-      "source_hash": "9e9eac987f222743"
+      "version": "1.15.0",
+      "source_hash": "a7b479c667306a06"
     },
     "map": {
       "version": "1.6.0",
@@ -2460,8 +2469,8 @@
       "source_hash": "b71e3c21c14bafeb"
     },
     "desktop": {
-      "version": "1.2.3",
-      "source_hash": "808a03076bc43bf3"
+      "version": "1.3.0",
+      "source_hash": "729fb26aa0ec8de1"
     },
     "hms": {
       "version": "1.1.1",

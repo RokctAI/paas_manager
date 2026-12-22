@@ -12,7 +12,6 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-
 class TrKeys {
   TrKeys._();
 
@@ -381,6 +380,12 @@ class TrKeys {
   static const String productivityNextWeek = 'productivity_next_week';
   static const String productivityPickATime = 'productivity_pick_a_time';
   static const String productivityDeleteNote = 'productivity_delete_note';
+  static const String productivityThisQuarter = 'productivity_this_quarter';
+  static const String productivityThisWeek = 'productivity_this_week';
+  static const String productivityGoalOnTrack = 'productivity_goal_on_track';
+  static const String productivityGoalBehind = 'productivity_goal_behind';
+  static const String productivityGoalOffTrack = 'productivity_goal_off_track';
+  static const String productivityGoalAim = 'productivity_goal_aim';
   static const String addNewCategory = 'add_new_category';
   static const String addVariant = 'add_variant';
   static const String belowTheLowStockLine = 'below_the_low_stock_line';
@@ -1515,6 +1520,20 @@ class TrKeys {
   static const String oneMoreWorkedExample = 'want_one_more_worked_example';
   static const String oneTrackOnlyExplainer = 'you_take_one_maths_track_not_both';
   static const String online = 'online';
+  // Shared connectors (Ray 2026-12-07/08): one list for every module and Sticks.
+  static const String connectors = 'connectors';
+  static const String connectorsSub = 'connectors_connect_once';
+  static const String connectorsCardSub = 'connectors_card_sub';
+  static const String connectorConnected = 'connector_connected';
+  static const String connectorAvailable = 'connector_available';
+  static const String connectorConnect = 'connector_connect';
+  static const String connectorDisconnect = 'connector_disconnect';
+  static const String connectorAnyMailbox = 'connector_any_mailbox';
+  static const String connectorEmailAddress = 'connector_email_address';
+  static const String connectorIncomingServer = 'connector_incoming_server';
+  static const String connectorOutgoingServer = 'connector_outgoing_server';
+  static const String connectorPasswordStaysHere = 'connector_password_stays_here';
+  static const String connectorCouldNotConnect = 'connector_could_not_connect';
   static const String rateThisApp = 'rate_this_app';
   /// Profile footer link to the licence notices.
   static const String licences = 'licences';
@@ -1524,10 +1543,18 @@ class TrKeys {
   static const String sendFeedback = 'send_feedback';
   static const String rateInStore = 'rate_us_in_the_store';
   static const String whatsNewIn = 'whats_new_in';
+  static const String whatsNew = 'whats_new';
   static const String newVersionAvailable = 'new_version_available';
   static const String youHaveVersion = 'you_have_version';
   static const String downloading = 'downloading';
+  static const String updateReady = 'update_ready';
+  static const String install = 'install';
   static const String downloadFailed = 'download_failed_try_again';
+  static const String updateDownloadStopped = 'update_download_stopped';
+  static const String updateTryAgain = 'update_try_again';
+  static const String updateNoticeTitle = 'update_notice_title';
+  static const String updateNoticeBody = 'update_notice_body';
+  static const String appUpdates = 'app_updates';
   static const String onlineHelper = 'online.helper';
   static const String onlyGradeRLessonsSoFar = 'only_grade_r_lessons_so_far';
   static const String openSettings = 'open_settings';
@@ -1780,6 +1807,8 @@ class TrKeys {
   static const String holdToDeleteAccount = 'hold_to_delete_account';
   static const String deletingYourAccount = 'deleting_your_account';
   static const String keepMyAccount = 'keep_my_account';
+  static const String deleteAccountPasswordToConfirm = 'delete_account_password_to_confirm';
+  static const String couldNotDeleteAccountCheckPassword = 'could_not_delete_account_check_password';
   static const String deleteGoneSignIn = 'delete_gone_sign_in';
   static const String deleteGoneSignInSub = 'delete_gone_sign_in_sub';
   static const String deleteGoneDriverWork = 'delete_gone_driver_work';
@@ -1788,4 +1817,15 @@ class TrKeys {
   static const String deleteGoneManagerWorkSub = 'delete_gone_manager_work_sub';
   static const String deleteGoneLearnerWork = 'delete_gone_learner_work';
   static const String deleteGoneLearnerWorkSub = 'delete_gone_learner_work_sub';
+
+  // "How is it going?" check-in card (presentation/components/check_in_card.dart), moved from the Sticks app 2026-12-20.
+  static const String checkInHowIsItGoing = 'check_in_how_is_it_going';
+  static const String checkInLine = 'check_in_line';
+  static const String checkInGood = 'check_in_good';
+  static const String checkInFine = 'check_in_fine';
+  static const String checkInBad = 'check_in_bad';
+  static const String checkInThanks = 'check_in_thanks';
+
+  // The connection dot (presentation/components/connection_dot/), moved from the Sticks app 2026-12-20 (queue item 162).
+  static const String connectionXWaitingToSend = 'connection_x_waiting_to_send';
 }

@@ -384,7 +384,47 @@ class TodoRepositoryImpl implements TodoRepositoryFacade {
     } catch (e) {
       debugPrint('Task push drain skipped: $e');
     }
-    return await TaskPullService.pull() > 0;
+    final bool changed = await TaskPullService.pull() > 0;
+    // After the pull, so what is sent again is the merged copy and a pending
+    // op never holds a pulled change back (see [_resendOnce]).
+    try {
+      await _resendOnce();
+    } catch (e) {
+      debugPrint('Error queueing the one-time task resend: $e');
+    }
+    return changed;
+  }
+
+  /// Where [_queueUnsynced] notes that this account's tasks were all sent
+  /// once since Pulsar began keeping their owner.
+  static const String _resentKey = 'resent_once';
+
+  /// Once per account, queues EVERY task with a client_id again: until
+  /// 2026-12-19 the server kept no owner on a synced task, so tasks this
+  /// phone had already sent were never found by a later pull and their later
+  /// edits were refused (Ray: tasks gone after a reinstall). The server now
+  /// claims such a task for the phone that holds its client_id, so sending
+  /// each one again puts every task already on a phone on the server.
+  Future<void> _resendOnce() async {
+    await ProductivityOwnerScope.ready(_database);
+    final String owner = ProductivityOwnerScope.currentOwner;
+    final String resentKey = owner == kUnownedOwner ? _resentKey : '$_resentKey:$owner';
+    final Map<String, dynamic>? resent = await _database.getItem(TaskSyncStore.cursorBox, resentKey);
+    if (resent?['at'] == null) {
+      final List<TaskEntity> synced = await (_database.select(_database.tasksTable)
+            ..where((t) => t.clientId.isNotNull() & ownerVisible(t.owner, owner)))
+          .get();
+      for (final TaskEntity row in synced) {
+        final String clientId = (row.clientId ?? '').toString();
+        if (clientId.isEmpty) continue;
+        await TaskSyncQueue.queueUpsert(clientId: clientId, todo: rowToTodo(row));
+      }
+      await _database.putItem(
+        TaskSyncStore.cursorBox,
+        resentKey,
+        <String, dynamic>{'at': DateTime.now().toIso8601String()},
+      );
+    }
   }
 
   /// Mints client ids for rows that have none and queues their first push.
