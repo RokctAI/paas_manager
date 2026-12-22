@@ -21,9 +21,10 @@
 /// hands the same shape back, and the presentation layer reads it through
 /// a view model it builds itself.
 ///
-/// LOCAL ONLY, AND SAID SO HERE. There is no `syncNow` on this facade
-/// because there is nothing to sync to: no backend this app composes has
-/// a note doctype. A device's notes live on that device.
+/// Saved on the device first. `NoteRepositoryImpl` also sends each change
+/// to the person's server and pulls theirs back (`NoteRepositoryImpl.syncNow`,
+/// Ray 2026-12-19), so a reinstall keeps the notes. That is not on this
+/// facade, so a store in memory needs nothing for it.
 abstract class NoteRepositoryFacade {
   /// Every note, newest change first.
   Future<List<Map<String, dynamic>>> loadNotes();

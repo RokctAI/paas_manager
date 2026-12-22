@@ -135,9 +135,10 @@ Future<void> main() async {
       await seedSession();
       expect(await taskRows(), 2);
       expect(await noteRows(), 1);
-      // `saveTodos` queues one push per task through TaskSyncQueue, so the
-      // seeded session leaves two pending outbox rows behind it.
-      expect(await outboxRows(), 2);
+      // `saveTodos` queues one push per task through TaskSyncQueue and
+      // `saveNote` one for the note (NoteSync, 2026-12-19), so the seeded
+      // session leaves three pending outbox rows behind it.
+      expect(await outboxRows(), 3);
 
       final ProviderContainer container = ProviderContainer();
       addTearDown(container.dispose);
@@ -149,7 +150,7 @@ Future<void> main() async {
       expect(await noteRows(), 1, reason: 'the notes must survive a sign-out');
       expect(
         await outboxRows(),
-        2,
+        3,
         reason: 'a pending push is work that never reached the server; '
             'deleting it destroys it',
       );
@@ -268,7 +269,7 @@ Future<void> main() async {
       await ProductivitySessionEnd.clearLiveView();
       expect(await taskRows(), 2);
       expect(await noteRows(), 1);
-      expect(await outboxRows(), 2);
+      expect(await outboxRows(), 3); // two tasks and the note
     });
   });
 }

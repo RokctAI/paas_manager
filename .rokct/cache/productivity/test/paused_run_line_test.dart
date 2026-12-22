@@ -232,10 +232,22 @@ void main() {
     });
 
     test('the launcher glance integration is untouched', () {
-      expect(
-        integrations.where((i) => (i['placeholder'] as String).contains('@launcher-glance')),
-        hasLength(1),
+      // Since 1.6.2 the glance is a pair, like the tasks-row pair above: the
+      // indented marker takes NeedsAttentionGlance and the column-0 imports
+      // marker takes the import (manifest _comment_integrations).
+      final Iterable<Map<String, dynamic>> glance = integrations
+          .where((i) => (i['placeholder'] as String).contains('@launcher-glance'));
+      expect(glance, hasLength(2));
+      final Map<String, dynamic> widget = glance.singleWhere(
+        (i) => (i['placeholder'] as String).trim() == '// @launcher-glance',
       );
+      expect(widget['target'], 'lib/presentation/pages/launch/home.dart');
+      expect(widget['replacement'], contains('NeedsAttentionGlance('));
+      final Map<String, dynamic> imports = glance.singleWhere(
+        (i) => i['placeholder'] == '// @launcher-glance-imports',
+      );
+      expect(imports['target'], 'lib/presentation/pages/launch/home.dart');
+      expect(imports['replacement'], "import 'package:productivity_sdk/productivity_sdk.dart';");
     });
   });
 }

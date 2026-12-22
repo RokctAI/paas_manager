@@ -20,6 +20,7 @@ import '../domain/interface/vision_repository_facade.dart';
 import '../infrastructure/repositories/objectives_repository_impl.dart';
 import '../infrastructure/repositories/recovery_repository_impl.dart';
 import '../infrastructure/repositories/vision_repository_impl.dart';
+import '../infrastructure/services/note_sync.dart';
 import '../infrastructure/services/task_sync_handlers.dart';
 
 /// Host asset directory holding productivity_sdk's demo fixtures
@@ -87,5 +88,7 @@ class ProductivitySdkDependencies {
       TaskSnoozeSyncHandler.opType,
       TaskSnoozeSyncHandler(),
     );
+    // Notes go to the server too (Ray, 2026-12-19: a reinstall lost them).
+    NoteSync.registerHandlers(engine);
   }
 }
